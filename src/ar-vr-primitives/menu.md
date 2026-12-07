@@ -236,6 +236,36 @@ menu.addEventListener("deselect", (e) => console.log("unselected", e.detail.item
 
 </ComponentExample>
 
+#### Action Items and Programmatic Selection
+
+A menu often combines items that represent a state (e.g. an open tool) with items that only trigger an action (e.g. _Next scene_). Set `selectable: false` on the action items: in `single` and `multiple` modes they behave like in `basic` mode. They are highlighted only briefly, emit `select` on every click and never change the current selection, so the active tool stays highlighted.
+
+The selection can also be changed from code by emitting `select-item` and `deselect-item` on the menu. Identify the item by its `index` (position in the `items` prop) or by its `title`. They work like a click, so the menu emits the usual `select`/`deselect` events. In `single` mode, `select-item` first unselects the previously selected item. Selecting an item that is already selected, or deselecting one that isn't, does nothing. If an item can't stay selected (`basic` mode or `selectable: false`), `select-item` highlights it briefly and emits `select`.
+
+```html
+<a-ar-menu
+    id="tools"
+    selectionmode="single"
+    items="[
+        {'title':'Area','icon':'/area.png'},
+        {'title':'Distance','icon':'/distance.png'},
+        {'title':'Previous','icon':'/prev.png','selectable':false},
+        {'title':'Next','icon':'/next.png','selectable':false}
+    ]"
+></a-ar-menu>
+```
+
+```js
+const menu = document.querySelector("#tools");
+
+// e.g. the Area panel was opened from somewhere else in the app
+menu.emit("select-item", { title: "Area" });
+// the panel was closed
+menu.emit("deselect-item", { title: "Area" });
+// select the second item (index in the items prop)
+menu.emit("select-item", { index: 1 });
+```
+
 </br>
 
 ### Custom Grid Layout
@@ -327,7 +357,7 @@ import "spatial-design-system/primitives/ar-menu.js";
 | _activecolor_ | string(red, #fff)            | #C1080C | Color applied to an item when it is active or selected. |
 | _itemopacity_ | number                         | 1       | Controls the opacity of individual menu items. |
 | _menuopacity_ | number                         | 1       | Controls the transparency of the entire menu, including its background. |
-| _items_       | string (JSON)                  | ""      | Defines menu items. Each item can include icon, title, color, and textColor. Example: `[{ "icon": "home.svg", "title": "Home", "color": "red", "textcolor": "white" }]`. |
+| _items_       | string (JSON)                  | ""      | Defines menu items. Each item can include icon, title, color, textColor and selectable (set `false` for action items that never stay selected, see [Action Items](#action-items-and-programmatic-selection)). Example: `[{ "icon": "home.svg", "title": "Home", "color": "red", "textColor": "white" }]`. |
 | _clickable_    | boolean                       | true    | Enables or disables interaction with menu items. |
 | _layout_      | enum (`circle`, `grid`)          | grid    | Determines how menu items are arranged (grid or circle). |
 | _gridcolumns_ | number                         | 2   | Specifies the number of columns in grid layout. |
@@ -342,9 +372,23 @@ The menu component emits the following events when interacted with:
 
 | Event         | Parameters                                       | Description                                                      |
 | ------------- | ------------------------------------------------ | ---------------------------------------------------------------- |
-| _select_      | `{ item: object, selectedItems: object[] }` | Emitted when a menu item is selected (in `basic` mode on every click). Returns the full item object (e.g. icon, title, color, textcolor) and the currently selected items. |
+| _select_      | `{ item: object, selectedItems: object[] }` | Emitted when a menu item is selected (in `basic` mode and for items with `selectable: false` on every click). Returns the full item object (e.g. icon, title, color, textcolor) and the currently selected items. |
 | _deselect_    | `{ item: object, selectedItems: object[] }` | Emitted when a selected menu item is unselected (`single` and `multiple` modes), either by clicking it again or, in `single` mode, by selecting another item. |
 | _back_        | - | Emitted when the back button is clicked (when `backbutton` is enabled). Typically used for navigation within menu hierarchies. |
 | _logo_        | - | Emitted when the center logo icon is clicked. Useful for triggering global actions such as navigating to a home view. |
 | _menu-shown_  | - | Emitted when the menu is shown (after receiving the `show` event and its open animation starts). |
 | _menu-hidden_ | - | Emitted when the menu is fully hidden (after the `hide` close animation completes). |
+
+## Control Events
+
+The menu can be controlled by emitting the following events on it, e.g. `menu.emit("select-item", { title: "Home" })`:
+
+| Event                  | Parameters                                     | Description |
+| ---------------------- | ---------------------------------------------- | ----------- |
+| _show_                 | -                                              | Shows the menu with a scale animation and emits `menu-shown`. If the `fit-into-fov` or `auto-scale` component is on the menu, the menu is scaled to its size. |
+| _hide_                 | -                                              | Hides the menu with a scale animation and emits `menu-hidden` once it is hidden. |
+| _set-origin_           | `{ position?, rotation?, quaternion? }`        | Moves the menu. The values are three.js objects (`THREE.Vector3`, `THREE.Euler`, `THREE.Quaternion`) that are copied to the menu's `object3D`; each of them is optional. |
+| _reset-original-scale_ | -                                              | Restores the scale the menu had when it was created. |
+| _select-item_          | `{ index?: number, title?: string }`           | Selects the item given by its `index` in `items` or by its `title`, as if it was clicked: emits `select` (and in `single` mode `deselect` for the previously selected item). See [Action Items and Programmatic Selection](#action-items-and-programmatic-selection). |
+| _deselect-item_        | `{ index?: number, title?: string }`           | Unselects the item given by its `index` or `title` and emits `deselect`. |
+| _reset-selection_      | -                                              | Unselects all items without emitting `deselect` events. |
