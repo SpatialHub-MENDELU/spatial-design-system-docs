@@ -184,7 +184,7 @@ import "spatial-design-system/primitives/ar-list.js";
 | _size_      | enum (small, medium, large) | medium  | Controls overall scaling, including text size, spacing, and item proportions.|
 | _width_     | number                      | 1       | Sets the width of the list in __meters__. Affects text wrapping and layout density. |
 | _opacity_   | number                      | 1       | Specifies the opacity of the component. |
-| _textcolor_ | string                      | "black" | Sets the color of the text content (titles and subtitles). |
+| _textcolor_ | string                      | "" | Sets the color of the text content (titles and subtitles). When not set, it is black, or black/white by the contrast with the background in the `card` list. |
 | _color_     | string                      | "#ECECEC" | Defines the background color used in the `card` layout. The highlight color of a selected item is automatically derived from this value. |
 | _items_     | array                       |  []     | Array of objects representing list items. |
 | _type_      | enum (text, card)           | text    | Determines the visual style of the list. `text` is minimal, `card` adds background containers. |

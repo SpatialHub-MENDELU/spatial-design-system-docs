@@ -170,7 +170,7 @@ import "spatial-design-system/primitives/ar-avatar.js";
 | _size_      | enum (small, medium, large) | medium  | Specifies the size of the component.    |
 | _opacity_   | number                      | 1       | Specifies the opacity of the component. |
 | _color_     | string (blue, #fff)         | #00BA92 | Defines the background color of the avatar.|
-| _textcolor_ | string                      | black   | Specifies the color of the text displayed within the avatar. If the contrast with the background is insufficient, the text color will __not__ be applied.|
+| _textcolor_ | string                      | ""      | Specifies the color of the text displayed within the avatar. When set, it is always used. When not set, it is black or white, depending on the contrast with the background. |
 | _text_      | string                      | ""      | Specifies the text to be displayed inside the avatar.|
 | _image_     | string                      | ""      | Specifies the image to be displayed inside the avatar.|
 | _tile_      | boolean                     | false   | If `true`, removes the circular shape and makes the avatar square. Can be used with the `rounded` property for custom border radius.|

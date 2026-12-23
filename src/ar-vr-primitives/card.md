@@ -61,7 +61,7 @@ import "spatial-design-system/primitives/ar-card.js";
 <br>
 
 ### Customized Style
-This example demonstrates the _outlined_ mode and the use of _icons_. The card uses a custom color. The component automatically calculates text contrast to ensure readability, by adjusting _textcolor_.
+This example demonstrates the _outlined_ mode and the use of _icons_. The card uses a custom color. The _textcolor_ is set to white. Without it, the component picks a readable text color automatically.
 
 <ComponentExample :fixed="true">
 
@@ -150,7 +150,7 @@ import "spatial-design-system/primitives/ar-card.js";
 | _opacity_   | number                      | 1       | Specifies the opacity of the component.    |
 | _mode_      | string (light, dark)        | ""      | Specifies the color scheme of the card, supporting either a `light` or `dark` theme. |
 | _color_     | string (blue, #fff)       | #00BA92 | Defines the primary color of the card, affecting elements such as text and background.   |
-| _textcolor_ | string                      | black   | Specifies the color of the card's text. If the contrast with the background is insufficient, the text color will __not__ be applied.                                              |
+| _textcolor_ | string                      | ""      | Specifies the color of the card's text. When set, it is always used. When not set, it is chosen by the _mode_, or black/white by the contrast with the background. |
 | _title_     | string                     | "" | Sets the card's title text.            |
 | _subtitle_  | string                     | ""   | Sets the card's subtitle text.         |
 | _content_   | string                     | ""     | Sets the card's main text. |

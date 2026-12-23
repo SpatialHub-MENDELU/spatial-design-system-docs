@@ -172,7 +172,7 @@ button.addEventListener("click", () => {
 
 ### Customized Actions and Style
 
-This example demonstrates a dialog with customized buttons (save/cancel), a prependicon, and a specific background color. It also uses a transition to animate from the bottom. As can be seen from the output, eventhough the text color is set to white, it is changed to black, for better contrast with the background.
+This example demonstrates a dialog with customized buttons (save/cancel), a prependicon, and a specific background color. It also uses a transition to animate from the bottom. The text color is set to black. Without _textcolor_, the component picks a readable color automatically.
 
 <ComponentExample :fixed="true">
 
@@ -216,7 +216,7 @@ import "spatial-design-system/primitives/ar-button.js";
   content="Are you sure you want to save your current progress?" 
   buttons='[{"label": "save", "action": "save"}, {"label": "cancel", "action": "cancel"}]' 
   color="#aeffe8" 
-  textcolor="white" 
+  textcolor="black" 
   prependicon="/content-save.png" 
   transition="bottom-top" 
 ></a-ar-dialog>
@@ -254,7 +254,7 @@ button.addEventListener("click", () => {
 | _position_  | number[]                    | 0 0 0   | Specifies the dialog's position in 3D space.          |
 | _opacity_   | number                      | 1       | Specifies the opacity of the component.   |
 | _color_     | string (blue, #fff)         | "" | Defines the primary color of the dialog, affecting elements such as text. |
-| _textcolor_ | string                      | black   | Specifies the color of the dialog's text. If the contrast with the background is insufficient, the text color will __not__ be applied. |
+| _textcolor_ | string                      | ""      | Specifies the color of the dialog's text. When set, it is always used. When not set, it is chosen by the _mode_, or black/white by the contrast with the background. |
 | _mode_      | string (light, dark)        | "light" | Specifies the color scheme of the dialog, supporting either a `light` or `dark` mode. |
 | _prependicon_ | string                    | ""      | Displays an icon before the dialog title. |
 | _closingicon_ | boolean                   | false   | Determines whether a closing (X) icon is displayed. |

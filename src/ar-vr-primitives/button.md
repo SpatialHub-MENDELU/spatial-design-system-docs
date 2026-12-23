@@ -35,7 +35,6 @@ Below is an example of the button component.
         position="0 1.6 -1"
         content="Button"
         color="#03FCC6"
-        textcolor="white"
         size="medium"
     ></a-ar-button>
 </template>
@@ -51,7 +50,6 @@ import "spatial-design-system/primitives/ar-button.js";
     position="0 1.6 -1"
     content="Button"
     color="#03FCC6"
-    textcolor="white"
     size="medium"
 ></a-ar-button>
 ```
@@ -73,7 +71,7 @@ import "spatial-design-system/primitives/ar-button.js";
 | _content_   | string                      | ""      | Specifies the label text displayed inside the button (e.g., “Open dialog”, “Close”). |
 | _icon_      | string                      | ""      | Defines the icon displayed within the button. |
 | _iconpos_   | string(left, right)         | "left"  | Determines whether the icon is displayed to the left or right of the button text. |
-| _textcolor_ | string                      | black   | Sets the color of the button's text. If the contrast with the background is insufficient, the text color will __not__ be applied. |
+| _textcolor_ | string                      | ""      | Sets the color of the button's text. When set, it is always used. When not set, it is chosen by the _mode_, or black/white by the contrast with the background. |
 | _textonly_  | boolean                     | false   | When set to `true`, it renders the button as text-only, removing the background. |  
 | _uppercase_ | boolean                     | false   | Displays the button label in uppercase letters when enabled. |
 | _elevated_  | boolean                     | true    | Adds a shadow effect to create a raised, three-dimensional appearance. |
@@ -81,6 +79,8 @@ import "spatial-design-system/primitives/ar-button.js";
 | _roundedsides_ | string(full, left, right)| "full"  | Defines which sides of the button are `rounded` when rounded is enabled (full, left, or right). |
 | _tile_      | boolean                     | false   | Removes rounded styling and renders the button with square edges. |                             
 | _outlined_  | boolean                     | false   | When `true`, displays the button with an outline. |
+| _width_     | number                      | 0       | Width of the button background in metres. The content keeps its size and stays centered. If `0`, it is calculated from the content. |
+| _height_    | number                      | 0       | Height of the button background in metres. If `0`, it is calculated from _size_. |
 
 ## Events
 

@@ -150,7 +150,7 @@ import "spatial-design-system/primitives/ar-progressbar.js";
 | _size_      | enum (small, medium, large) | medium  | Sets the progress bar's size, adjusting padding, font size, and layout compactness accordingly.         |
 | _value_      | number                      | 100      | Represents the current progress as a percentage. This determines how much of the bar is filled.                                   |
 | _textvisibility_      | boolean                      | false      | Controls whether the current progress percentage is displayed. If true, the value is shown (e.g., 60%).                                   |
-| _textcolor_ | string                      | black   | Specifies the color of the progress bar's text. If the contrast with the background is insufficient, the text color will __not__ be applied.                                                         |
+| _textcolor_ | string                      | ""      | Specifies the color of the progress bar's text. When set, it is always used. When not set, it is chosen by the _state_ or _mode_, or black/white by the contrast with the background. |
 | _color_   | string (blue, #fff)         | #00BA92 | Defines the primary color of the progress bar, affecting elements such as text and background.          |
 | _mode_   | string (light, dark)        | ""      | Specifies the color scheme of the progress bar, supporting either a `light` or `dark` theme.      |
 | _state_   | string (success, warning, error, disabled, indicating)        | ""      | Indicates the current state of the component. This property has priority over other appearance-related properties to reflect important statuses such as errors or warnings.      |

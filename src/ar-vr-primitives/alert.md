@@ -159,7 +159,7 @@ import "spatial-design-system/primitives/ar-alert.js";
 | _state_      | string (success, warning, error, info)        | ""      | Indicates the current state of the component by appling predefined styling. When set, it overrides other appearance-related properties (_color_, _mode_) to reflect important statuses such as `errors` or `warnings`. |
 | _mode_      | string (light, dark)        | ""      | Specifies the color scheme of the alert, supporting either a `light` or `dark` theme. |
 | _color_     | string (blue, #fff)       | #00BA92 | Defines the primary color of the alert, affecting elements such as text and background.   |
-| _textcolor_ | string                      | black   | Specifies the color of the alert's text. If the contrast with the background is insufficient, the text color will __not__ be applied. |
+| _textcolor_ | string                      | ""      | Specifies the color of the alert's text. When set, it is always used. When not set, it is chosen by the _state_ or _mode_, or black/white by the contrast with the background. |
 | _title_     | string                      | ""      | Defines the title displayed at the top of the alert. |
 | _content_   | string                      | ""      | Defines the main message content of the alert. |
 | _prependicon_ | string                    | ""      | Defines the icon to be displayed within the alert. If set, the icon appears before the alert’s title. |

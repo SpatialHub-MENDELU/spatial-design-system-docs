@@ -115,7 +115,7 @@ import "spatial-design-system/primitives/ar-chip.js";
 | _color_     | string (blue, #fff)         | #00BA92 | Defines the primary color of the chip, affecting elements such as text and background.|
 | _mode_      | string (light, dark)        | ""      | Specifies the color scheme of the chip, supporting either a `light` or `dark` mode.|
 | _label_     | string                      | "Chip"  | Sets the chip's label text.               |
-| _textcolor_ | string                      | black   | Specifies the color of the chip's text. If the contrast with the background is insufficient, the text color will __not__ be applied.   |
+| _textcolor_ | string                      | ""      | Specifies the color of the chip's text. When set, it is always used. When not set, it is chosen by the _mode_, or black/white by the contrast with the background. |
 | _icon_      | string                      | ""      | Defines the icon to be displayed within the chip. If set, the icon appears alongside the label, with its position controlled by the ***iconpos*** property.|
 | _iconpos_   | string (left, right)        | left    | Determines the position of the icon relative to the text. `"left"` places the icon before the text, while `"right"` places it after the text.|
 | _rounded_   | boolean                     | true    | Determines whether the chip has rounded edges.|
