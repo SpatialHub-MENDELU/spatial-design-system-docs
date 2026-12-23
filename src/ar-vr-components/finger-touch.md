@@ -24,7 +24,7 @@ import 'spatial-design-system/primitives/ar-button.js';
   <a-entity id="rig" hands> </a-entity>
 
   <!-- This button will be clickable by hand gestures -->
-  <a-ar-button finger-touch position="0 1.5 -1" content="Button"></a-ar-button>
+  <sds-button finger-touch position="0 1.5 -1" content="Button"></sds-button>
 </a-scene>
 ```
 
@@ -54,7 +54,7 @@ The `finger-touch` component emits the following events when interacting with a 
 ```html
 <a-scene auto-xr>
   <a-entity id="rig" hands> </a-entity>
-  <a-ar-textbox position="0 1.6 -3" label="Label" finger-touch></a-ar-textbox>
+  <sds-textbox position="0 1.6 -3" label="Label" finger-touch></sds-textbox>
 </a-scene>
 ```
 

@@ -31,10 +31,10 @@ Below is an example showcasing two checkbox components. The checkbox on the left
   <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
             cursor="rayOrigin: mouse; fuse: false;">
   </a-entity>
-  <a-ar-checkbox
+  <sds-checkbox
       position="0 1.6 -3"
       size="extra-large"
-  ></a-ar-checkbox>
+  ></sds-checkbox>
 </template>
 
 <template #code>
@@ -44,10 +44,10 @@ import "spatial-design-system/primitives/ar-checkbox.js";
 ```
 
 ```html
-<a-ar-checkbox
+<sds-checkbox
     position="-0.5 1.6 -3"
     size="extra-large"
-></a-ar-checkbox>
+></sds-checkbox>
 ```
 
 </template>

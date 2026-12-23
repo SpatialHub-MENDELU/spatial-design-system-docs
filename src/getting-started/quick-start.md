@@ -42,7 +42,7 @@ const items = [
   { color: "white", title: "Paintings", textColor: "black" },
 ];
 const menu = `
-<a-ar-menu
+<sds-menu
         position="0 1.5 -3"
         visible="true"
         primary="lightblue"
@@ -52,7 +52,7 @@ const menu = `
         fit-info-fov
         follow-camera="angle: 20"
         billboard
-></a-ar-menu>
+></sds-menu>
 `;
 
 scene.innerHTML = menu;
@@ -87,7 +87,7 @@ const items = [
 
 <template>
   <a-scene>
-    <a-ar-menu
+    <sds-menu
       position="0 1.5 -3"
       visible="true"
       primary="lightblue"
@@ -97,7 +97,7 @@ const items = [
       fit-info-fov
       follow-camera="angle: 20"
       billboard
-    ></a-ar-menu>
+    ></sds-menu>
   </a-scene>
 </template>
 
@@ -136,13 +136,13 @@ import { stringifyForHTML } from "spatial-design-system/utils/utils.js";
 
 Then we create an A-Frame scene that renders 3D objects and some dummy data for our menu. We then use a template string for the actual menu. Note that in backticks it's just an HTML element, or more precisely a _primitive_.
 
-Now the menu has some attributes (aka _components_). Some of them are parts of the `a-ar-menu`, like `layout`. Others, like the [billboard](/ar-vr-components/billboard), are separate components that you can attach to any element.
+Now the menu has some attributes (aka _components_). Some of them are parts of the `sds-menu`, like `layout`. Others, like the [billboard](/ar-vr-components/billboard), are separate components that you can attach to any element.
 
 Also note this line:
 
 ```js{6}
 const menu = `
-<a-ar-menu
+<sds-menu
         position="0 1.5 -3"
         visible="true"
         primary="lightblue"
@@ -152,13 +152,13 @@ const menu = `
         fit-info-fov
         follow-camera="angle: 20"
         billboard
-></a-ar-menu>
+></sds-menu>
 `;
 ```
 
 Here we convert our items to JSON using `stringifyForHTML` and pass it to our menu so that it can be used by the menu to construct the layout.
 
-You can achieve the same result with Vue by using `a-scene` and `a-ar-menu` directly in the template. You can also use data bindings, as we have done here:
+You can achieve the same result with Vue by using `a-scene` and `sds-menu` directly in the template. You can also use data bindings, as we have done here:
 
 ```js
 :items="stringifyForHTML(items)"

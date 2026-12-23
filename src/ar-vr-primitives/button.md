@@ -31,12 +31,12 @@ Below is an example of the button component.
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-button
+    <sds-button
         position="0 1.6 -1"
         content="Button"
         color="#03FCC6"
         size="medium"
-    ></a-ar-button>
+    ></sds-button>
 </template>
 
 <template #code>
@@ -46,12 +46,12 @@ import "spatial-design-system/primitives/ar-button.js";
 ```
 
 ```html
-<a-ar-button
+<sds-button
     position="0 1.6 -1"
     content="Button"
     color="#03FCC6"
     size="medium"
-></a-ar-button>
+></sds-button>
 ```
 
 </template>

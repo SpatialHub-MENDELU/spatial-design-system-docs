@@ -114,19 +114,19 @@ The first example demonstrates a standard dialog with a title, content, and the 
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-dialog
+    <sds-dialog
       id="dialogBasic"
       position="0 1.5 -3"
       title="Basic Dialog"
       content="This is the default look of the dialog component."
-    ></a-ar-dialog>
-    <a-ar-button
+    ></sds-dialog>
+    <sds-button
       id="btnBasic"
       class="clickable"
       position="0 1.5 -3"
       content="Open Basic Dialog"
       rounded="true"
-    ></a-ar-button>
+    ></sds-button>
 </template>
 
 <template #code>
@@ -137,19 +137,19 @@ import "spatial-design-system/primitives/ar-button.js";
 ```
 
 ```html
-<a-ar-dialog
+<sds-dialog
   id="dialogBox"
   position="0 1.5 -3"
   title="Basic Info"
   content="This is a simple dialog used for providing non-critical information."
-></a-ar-dialog>
-<a-ar-button
+></sds-dialog>
+<sds-button
   id="openDialogButton"
   class="clickable"
   position="0 1.5 -3"
   content="Open Basic Dialog"
   rounded="true"
-></a-ar-button>
+></sds-button>
 ```
 
 ### Opening Dialog
@@ -180,7 +180,7 @@ This example demonstrates a dialog with customized buttons (save/cancel), a prep
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-dialog 
+    <sds-dialog 
         id="dialogCustom"
         position="0 1.5 -3" 
         title="Save Changes?" 
@@ -190,15 +190,15 @@ This example demonstrates a dialog with customized buttons (save/cancel), a prep
         textcolor="black" 
         prependicon="/content-save.png" 
         transition="bottom-top" 
-    ></a-ar-dialog>
-    <a-ar-button
+    ></sds-dialog>
+    <sds-button
         id="btnCustom"
         class="clickable"
         position="0 1.5 -3"
         content="Open Custom Dialog"
         rounded="true"
         textcolor="black"
-    ></a-ar-button>
+    ></sds-button>
 </template>
 
 <template #code>
@@ -209,7 +209,7 @@ import "spatial-design-system/primitives/ar-button.js";
 ```
 
 ```html
-<a-ar-dialog
+<sds-dialog
   id="dialogBox"
   position="0 1.5 -3" 
   title="Save Changes?" 
@@ -219,15 +219,15 @@ import "spatial-design-system/primitives/ar-button.js";
   textcolor="black" 
   prependicon="/content-save.png" 
   transition="bottom-top" 
-></a-ar-dialog>
-<a-ar-button
+></sds-dialog>
+<sds-button
     id="openDialogButton"
     class="clickable"
     position="0 1.5 -3"
     content="Open Custom Dialog"
     rounded="true"
     textcolor="black"
-></a-ar-button>
+></sds-button>
 ```
 
 ### Opening Dialog

@@ -33,12 +33,12 @@ The following example demonstrates a simple, _outlined_ chip with default label.
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-chip
+    <sds-chip
       position="0 1.5 -3"
       size="medium"
       outlined="true"
       color="#03FCC6"
-    ></a-ar-chip>
+    ></sds-chip>
 </template>
 
 <template #code>
@@ -48,12 +48,12 @@ import "spatial-design-system/primitives/ar-chip.js";
 ```
 
 ```html
-<a-ar-chip
+<sds-chip
   position="0 1.5 -3"
   size="medium"
   outlined="true"
   color="#03FCC6"
-></a-ar-chip>
+></sds-chip>
 ```
 
 </template>
@@ -73,14 +73,14 @@ This example demonstrates a chip with an icon. By default, if the _iconpos_ prop
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-chip
+    <sds-chip
       position="0 1.5 -3"
       size="medium"
       color="#03FCC6"
       elevated="true"
       label="Save"
       icon="/content-save.png"
-    ></a-ar-chip>
+    ></sds-chip>
 </template>
 
 <template #code>
@@ -90,14 +90,14 @@ import "spatial-design-system/primitives/ar-chip.js";
 ```
 
 ```html
-<a-ar-chip
+<sds-chip
   position="0 1.5 -3"
   size="medium"
   color="#03FCC6"
   elevated="true"
   label="Save"
   icon="/content-save.png"
-></a-ar-chip>
+></sds-chip>
 ```
 
 </template>

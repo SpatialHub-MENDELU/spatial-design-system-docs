@@ -41,14 +41,14 @@ The first example demonstrates a simple usage of the tabs component. Each tab is
     <a-entity id="tab-content-3" position="0 1.45 -1" visible="false">
         <a-image src="/third-slide.jpg" width="1.25" height="0.8"></a-image>
     </a-entity>
-    <a-ar-tabs
+    <sds-tabs
         position="0 2 -1"
         tabitems='[
             {"label": "First", "content": "#tab-content-1"},
             {"label": "Second", "content": "#tab-content-2"},
             {"label": "Third", "content": "#tab-content-3"}
         ]'
-    ></a-ar-tabs>
+    ></sds-tabs>
 </template>
 
 <template #code>
@@ -67,14 +67,14 @@ import "spatial-design-system/primitives/ar-tabs.js";
 <a-entity id="tab-content-3" position="0 1.4 -1" visible="false">
     <a-image src="/third-slide.jpg" width="1.25" height="0.8"></a-image>
 </a-entity>
-<a-ar-tabs
+<sds-tabs
     position="0 2 -1"
     tabitems='[
         {"label": "First", "content": "#tab-content-1"},
         {"label": "Second", "content": "#tab-content-2"},
         {"label": "Third", "content": "#tab-content-3"}
     ]'
-></a-ar-tabs>
+></sds-tabs>
 ```
 
 </template>
@@ -99,7 +99,7 @@ The second example showcases how the tabs component can be used with fully custo
     <a-entity id="tab-content-6" position="0 1.2 -1" visible="false">
         <a-cylinder color="#56a8eb" position="0 0 -2" radius="0.5" height="1" rotation="30 0 0"></a-cylinder>
     </a-entity>
-    <a-ar-tabs
+    <sds-tabs
         position="0 1.9 -1"
         tabitems='[
             {"label": "Sphere", "content": "#tab-content-4"},
@@ -107,7 +107,7 @@ The second example showcases how the tabs component can be used with fully custo
             {"label": "Cylinder", "content": "#tab-content-6"}
         ]'
         activecolor="#03FCC6"
-    ></a-ar-tabs>
+    ></sds-tabs>
 </template>
 
 <template #code>
@@ -128,7 +128,7 @@ import "spatial-design-system/primitives/ar-tabs.js";
         <a-cylinder color="#56a8eb" position="0 0 -2" radius="0.5" height="1" rotation="30 0 0"></a-cylinder>
     </a-entity>
 
-    <a-ar-tabs
+    <sds-tabs
         position="0 1.9 -1"
         tabitems='[
             {"label": "Sphere", "content": "#tab-content-4"},
@@ -136,7 +136,7 @@ import "spatial-design-system/primitives/ar-tabs.js";
             {"label": "Cylinder", "content": "#tab-content-6"}
         ]'
         activecolor="#03FCC6"
-    ></a-ar-tabs>
+    ></sds-tabs>
 ```
 
 </template>

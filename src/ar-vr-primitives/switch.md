@@ -31,12 +31,12 @@ Below is an example of the switch component.
 <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
           cursor="rayOrigin: mouse; fuse: false;">
 </a-entity>
-<a-ar-switch
+<sds-switch
     position="0 1.6 -3"
     size="large"
     value="true"
     inset="true"
-></a-ar-switch>
+></sds-switch>
 </template>
 
 <template #code>
@@ -46,12 +46,12 @@ import "spatial-design-system/primitives/ar-switch.js";
 ```
 
 ```html
-<a-ar-switch
+<sds-switch
     position="0 1.6 -3"
     size="large"
     value="true"
     inset="true"
-></a-ar-switch>
+></sds-switch>
 ```
 
 </template>

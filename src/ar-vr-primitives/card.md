@@ -30,13 +30,13 @@ The first example shows a basic card with a title, subtitle, and content. It use
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-card 
+    <sds-card 
         position="0 1.5 -1.5" 
         title="Team Meeting"
         subtitle="Today 14:00"
         content="Sprint planning session in Meeting Room B."
         buttons='[{"label": "Details", "action": "details"}]'
-    ></a-ar-card>
+    ></sds-card>
 </template>
 
 <template #code>
@@ -46,13 +46,13 @@ import "spatial-design-system/primitives/ar-card.js";
 ```
 
 ```html
-<a-ar-card 
+<sds-card 
     position="0 1.5 -1.5" 
     title="Team Meeting"
     subtitle="Today • 14:00"
     content="Sprint planning session in Meeting Room B."
     buttons='[{"label": "Details", "action": "details"}]'
-></a-ar-card>
+></sds-card>
 ```
 
 </template>
@@ -66,7 +66,7 @@ This example demonstrates the _outlined_ mode and the use of _icons_. The card u
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-card 
+    <sds-card 
         position="0 1.5 -1.5" 
         title="Informations"
         subtitle="Important Notice"
@@ -76,7 +76,7 @@ This example demonstrates the _outlined_ mode and the use of _icons_. The card u
         prependicon="/info.png"
         color="#2196F3"
         textcolor="white"
-    ></a-ar-card>
+    ></sds-card>
 </template>
 
 <template #code>
@@ -86,7 +86,7 @@ import "spatial-design-system/primitives/ar-card.js";
 ```
 
 ```html
-<a-ar-card 
+<sds-card 
     position="0 1.5 -1.5" 
     title="Informations"
     subtitle="Important Notice"
@@ -96,7 +96,7 @@ import "spatial-design-system/primitives/ar-card.js";
     prependicon="/info.png"
     color="#2196F3"
     textcolor="white"
-></a-ar-card>
+></sds-card>
 ```
 
 </template>
@@ -109,7 +109,7 @@ The final example showcases the _image_ property and _dark_ mode. When an image 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-card 
+    <sds-card 
         position="0 1.5 -1.5" 
         title="Demo Card"
         subtitle="Example Subtitle"
@@ -117,7 +117,7 @@ The final example showcases the _image_ property and _dark_ mode. When an image 
         buttons='[{"label": "cancel", "action": "cancel"}, {"label": "continue", "action": "continue"}]'
         mode="dark"
         image="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg"
-    ></a-ar-card>
+    ></sds-card>
 </template>
 
 <template #code>
@@ -127,7 +127,7 @@ import "spatial-design-system/primitives/ar-card.js";
 ```
 
 ```html
-<a-ar-card 
+<sds-card 
     position="0 1.5 -1.5" 
     title="Demo Card"
     subtitle="Example Subtitle"
@@ -135,7 +135,7 @@ import "spatial-design-system/primitives/ar-card.js";
     buttons='[{"label": "cancel", "action": "cancel"}, {"label": "continue", "action": "continue"}]'
     mode="dark"
     image="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg"
-></a-ar-card>
+></sds-card>
 ```
 
 </template>

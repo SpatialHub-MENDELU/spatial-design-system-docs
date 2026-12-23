@@ -21,7 +21,7 @@ import 'spatial-design-system/primitives/ar-button.js';
 ```html
 <a-scene auto-xr touch-raycaster>
   <!-- This button will be clickable by touch gestures -->
-  <a-ar-button position="0 1.5 -1" content="Button"></a-ar-button>
+  <sds-button position="0 1.5 -1" content="Button"></sds-button>
 </a-scene>
 ```
 

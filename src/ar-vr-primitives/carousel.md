@@ -34,10 +34,10 @@ The first example demonstrates the simplest setup of the carousel. The component
 <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
             cursor="rayOrigin: mouse; fuse: false;">
 </a-entity>
-<a-ar-carousel
+<sds-carousel
     position="0 1.6 -1"
     images="/first-slide.jpg, /second-slide.jpg, /third-slide.jpg"
-></a-ar-carousel>
+></sds-carousel>
 </template>
 
 <template #code>
@@ -47,10 +47,10 @@ import "spatial-design-system/primitives/ar-carousel.js";
 ```
 
 ```html
-<a-ar-carousel
+<sds-carousel
     position="0 1.6 -1"
     images="/first-slide.jpg, /second-slide.jpg, /third-slide.jpg"
-></a-ar-carousel>
+></sds-carousel>
 ```
 
 </template>
@@ -73,12 +73,12 @@ The second example demonstrates how to control the physical size of the carousel
         <img id="second" src="https://images.unsplash.com/photo-1771512200461-fcea2f15aa5c?w=600&auto=format&fit=crop&q=60">
         <img id="third" src="https://images.unsplash.com/photo-1772306105241-fc51849ab40d?w=600&auto=format&fit=crop&q=60">
     </a-assets>
-    <a-ar-carousel
+    <sds-carousel
         position="0 1.6 -1"
         width="1.5"
         height="1"
         images="#first, #second, #third"
-    ></a-ar-carousel>
+    ></sds-carousel>
 </template>
 
 <template #code>
@@ -93,12 +93,12 @@ import "spatial-design-system/primitives/ar-carousel.js";
     <img id="second" src="https://images.unsplash.com/photo-1771512200461-fcea2f15aa5c?w=600&auto=format&fit=crop&q=60">
     <img id="third" src="https://images.unsplash.com/photo-1772306105241-fc51849ab40d?w=600&auto=format&fit=crop&q=60">
 </a-assets>
-<a-ar-carousel
+<sds-carousel
     position="0 1.6 -1"
     width="1.5"
     height="1"
     images="#first, #second, #third"
-></a-ar-carousel>
+></sds-carousel>
 ```
 ::: tip Note
 Since this example uses asset IDs, the `images` property can be defined either as a simple comma-separated list or as a JSON array.
@@ -119,7 +119,7 @@ This example shows how to replace the default arrow navigation with fully custom
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
                 cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-carousel 
+    <sds-carousel 
         position="0 1.6 -1" 
         width="1.5"
         height="1"
@@ -127,7 +127,7 @@ This example shows how to replace the default arrow navigation with fully custom
         custombuttons="true"
         previous='{"label": "Back", "color": "#e65b5b"}'
         next='{"label": "Next", "color": "#03FCC6"}'
-    ></a-ar-carousel>
+    ></sds-carousel>
 </template>
 
 <template #code>
@@ -137,7 +137,7 @@ import "spatial-design-system/primitives/ar-carousel.js";
 ```
 
 ```html
-<a-ar-carousel 
+<sds-carousel 
     position="0 1.6 -3" 
     width="1.5"
     height="1"
@@ -145,7 +145,7 @@ import "spatial-design-system/primitives/ar-carousel.js";
     custombuttons="true"
     previous='{"label": "Back", "color": "#e65b5b"}'
     next='{"label": "Next", "color": "#03FCC6"}'
-></a-ar-carousel>
+></sds-carousel>
 ```
 
 </template>

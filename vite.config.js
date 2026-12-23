@@ -45,7 +45,7 @@ export default defineConfig({
     },
     vue: {
         compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('a-')
+          isCustomElement: (tag) => tag.startsWith('a-') || tag.startsWith('sds-')
         }
       },
       build: {

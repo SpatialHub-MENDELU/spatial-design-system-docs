@@ -34,12 +34,12 @@ This example demonstrates the basic usage of the Avatar component, displaying a 
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-avatar
+    <sds-avatar
         position="0 1.5 -1"
         size="medium"
         color="#018A6C"
         initial="A"
-    ></a-ar-avatar>
+    ></sds-avatar>
 </template>
 
 <template #code>
@@ -49,12 +49,12 @@ import "spatial-design-system/primitives/ar-avatar.js";
 ```
 
 ```html
-<a-ar-avatar
+<sds-avatar
     position="0 1.5 -1"
     size="medium"
     color="#018A6C"
     initial="A"
-></a-ar-avatar>
+></sds-avatar>
 ```
 
 </template>
@@ -73,13 +73,13 @@ This example shows the Avatar component displaying an image. Even though the _in
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-avatar
+    <sds-avatar
         position="0 1.5 -1"
         size="medium"
         color="#03FCC6"
         initial="B"
         image="/settings.png"
-    ></a-ar-avatar>
+    ></sds-avatar>
 </template>
 
 <template #code>
@@ -89,13 +89,13 @@ import "spatial-design-system/primitives/ar-avatar.js";
 ```
 
 ```html
-<a-ar-avatar
+<sds-avatar
     position="0 1.5 -1"
     size="medium"
     color="#03FCC6"
     initial="B"
     image="/settings.png"
-></a-ar-avatar>
+></sds-avatar>
 ```
 
 </template>
@@ -115,21 +115,21 @@ The first avatar uses only the tile property, producing a fully square appearanc
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-avatar
+    <sds-avatar
         position="0 1.7 -1"
         size="small"
         color="#168669"
         initial="SP"
         tile="true"
-    ></a-ar-avatar>
-    <a-ar-avatar
+    ></sds-avatar>
+    <sds-avatar
         position="0 1.4 -1"
         size="small"
         color="#11B96C"
         initial="SP"
         tile="true"
         rounded="md"
-    ></a-ar-avatar>
+    ></sds-avatar>
 </template>
 
 <template #code>
@@ -139,21 +139,21 @@ import "spatial-design-system/primitives/ar-avatar.js";
 ```
 
 ```html
-<a-ar-avatar
+<sds-avatar
     position="0 1.7 -1"
     size="small"
     color="#168669"
     initial="SP"
     tile="true"
-></a-ar-avatar>
-<a-ar-avatar
+></sds-avatar>
+<sds-avatar
     position="0 1.4 -1"
     size="small"
     color="#11B96C"
     initial="SP"
     tile="true"
     rounded="md"
-></a-ar-avatar>
+></sds-avatar>
 ```
 
 </template>
@@ -171,7 +171,7 @@ import "spatial-design-system/primitives/ar-avatar.js";
 | _opacity_   | number                      | 1       | Specifies the opacity of the component. |
 | _color_     | string (blue, #fff)         | #00BA92 | Defines the background color of the avatar.|
 | _textcolor_ | string                      | ""      | Specifies the color of the text displayed within the avatar. When set, it is always used. When not set, it is black or white, depending on the contrast with the background. |
-| _text_      | string                      | ""      | Specifies the text to be displayed inside the avatar.|
+| _initial_   | string                      | ""      | Specifies the text to be displayed inside the avatar.|
 | _image_     | string                      | ""      | Specifies the image to be displayed inside the avatar.|
 | _tile_      | boolean                     | false   | If `true`, removes the circular shape and makes the avatar square. Can be used with the `rounded` property for custom border radius.|
 | _rounded_   | enum (sm, md, lg)           | ""      | Applies rounded corners to the avatar. Uses predefined sizes (`sm`, `md`, `lg`)|

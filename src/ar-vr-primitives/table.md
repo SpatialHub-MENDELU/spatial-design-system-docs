@@ -30,7 +30,7 @@ The `header` property defines the column titles, while the `rows` property provi
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-table 
+    <sds-table 
         position="0 1.9 -1"
         header="Date, Event, Location, Status"
         rows="2026-03-10, Meeting, Office, Scheduled |
@@ -38,7 +38,7 @@ The `header` property defines the column titles, while the `rows` property provi
             2026-03-12, Meeting, Office, Pending |
             2026-03-13, Workshop, Lab Room, Cancelled"
         color="white"
-    ></a-ar-table>
+    ></sds-table>
 </template>
 
 <template #code>
@@ -48,7 +48,7 @@ import "spatial-design-system/primitives/ar-table.js";
 ```
 
 ```html
-<a-ar-table 
+<sds-table 
     position="0 1.9 -1"
     header="Date, Event, Location, Status"
     rows="2026-03-10, Meeting, Office, Scheduled |
@@ -56,7 +56,7 @@ import "spatial-design-system/primitives/ar-table.js";
           2026-03-12, Meeting, Office, Pending |
           2026-03-13, Workshop, Lab Room, Cancelled"
     color="white"
-  ></a-ar-table>
+  ></sds-table>
 ```
 
 </template>
@@ -73,7 +73,7 @@ Also, if a row contains fewer values than the number of columns, the missing cel
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-table 
+    <sds-table 
         position="0 1.8 -1"
         header="Name, Role, Team"
         rows='[
@@ -84,7 +84,7 @@ Also, if a row contains fewer values than the number of columns, the missing cel
         ]'
         density="compact"
         color="#FFFFFF"
-    ></a-ar-table>
+    ></sds-table>
 </template>
 
 <template #code>
@@ -94,7 +94,7 @@ import "spatial-design-system/primitives/ar-table.js";
 ```
 
 ```html
-<a-ar-table 
+<sds-table 
     position="0 1.8 -1"
     header="Name, Role, Team"
     rows='[
@@ -105,7 +105,7 @@ import "spatial-design-system/primitives/ar-table.js";
     ]'
     density="compact"
     color="#FFFFFF"
-></a-ar-table>
+></sds-table>
 ```
 ::: tip Note
 The `rows` property accepts **multiple input formats**.
@@ -130,14 +130,14 @@ The `color` property can also be used to customize the appearance of the table t
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-table 
+    <sds-table 
         position="0 2 -1"
         rows="Username, Marc |
             Role, Developer |
             Project, AR Framework |
             Status, Active"
         color="#03FCC6"
-    ></a-ar-table>
+    ></sds-table>
 </template>
 
 <template #code>
@@ -147,14 +147,14 @@ import "spatial-design-system/primitives/ar-table.js";
 ```
 
 ```html
-<a-ar-table 
+<sds-table 
     position="0 2 -1"
     rows="Username, Marc |
           Role, Developer |
           Project, AR Framework |
           Status, Active"
     color="#03FCC6"
-></a-ar-table>
+></sds-table>
 ```
 
 </template>

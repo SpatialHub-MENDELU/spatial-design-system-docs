@@ -24,11 +24,11 @@ import 'spatial-design-system/components/hands-hoverable.js';
     hands-hoverable="useWireframe: true; hoverColor:#fc0000;"
   ></a-box>
   <!-- or this component will use overlay geometry by default -->
-  <a-ar-button
+  <sds-button
     content="Click Me"
     hands-hoverable="hoverColor: #fc0000;"
     position="1.5 1.5 -0.5"
-  ></a-ar-button>
+  ></sds-button>
 </a-scene>
 ```
 

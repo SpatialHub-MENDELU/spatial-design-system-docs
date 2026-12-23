@@ -32,12 +32,12 @@ Below is an example of the textbox component.
 <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
           cursor="rayOrigin: mouse; fuse: false;">
 </a-entity>
-<a-ar-textbox
+<sds-textbox
     position="0 1.6 -3"
     isactivated="true"
     label="Label"
     size="extra-large">
-</a-ar-textbox>
+</sds-textbox>
 </template>
 
 <template #code>
@@ -47,12 +47,12 @@ import 'spatial-design-system/primitives/ar-textbox.js';
 ```
 
 ```html
-<a-ar-textbox
+<sds-textbox
   position="0 1.6 -3"
   isactivated="true"
   label="Label"
   size="extra-large"
-></a-ar-textbox>
+></sds-textbox>
 ```
 
 </template>

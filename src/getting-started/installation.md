@@ -31,3 +31,38 @@ Navigate to the project folder and add Spatial Design System library:
 ```bash
 npm install spatial-design-system
 ```
+
+A-Frame is installed together with the library. You can also choose its version yourself, the library supports A-Frame 1.5 to 1.7:
+
+```bash
+npm install aframe@1.7
+```
+
+## Names of elements
+
+All elements start with `sds-`, e.g. `<sds-button>`. The former names with `a-ar-`, e.g. `<a-ar-button>`, still work and are the same elements.
+
+In Vue.js, mark the elements as custom elements in `vite.config.js`:
+
+```js
+vue({
+  template: {
+    compilerOptions: {
+      isCustomElement: (tag) => tag.startsWith("a-") || tag.startsWith("sds-"),
+    },
+  },
+})
+```
+
+## Autocompletion in your editor
+
+Editors can suggest our elements and components, their properties and allowed values.
+
+- **JetBrains IDEs** (WebStorm, PhpStorm, …) do it automatically.
+- In **VS Code**, add this to `.vscode/settings.json` in your project:
+
+```json
+{
+  "html.customData": ["./node_modules/spatial-design-system/ide/html-custom-data.json"]
+}
+```

@@ -37,8 +37,8 @@ import "spatial-design-system/components/experiments.js";
 ```
 
 ```html
-<a-ar-menu
+<sds-menu
   hide-when-leaves-fov="thresholdAngle: 25; switchToBottomSheet: true; bottomSheet: #bottom-sheet-menu;"
   ...
-></a-ar-menu>
+></sds-menu>
 ```

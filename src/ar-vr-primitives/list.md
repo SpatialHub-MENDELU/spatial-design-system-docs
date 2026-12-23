@@ -31,11 +31,11 @@ This example demonstrates the simplest usage of the list component. It renders a
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-<a-ar-list 
+<sds-list 
     position="-0.3 1.6 -1"
     textcolor="white"
     items='[{"title": "First Item", "subtitle": "This is the first item"}, {"title": "Second Item", "subtitle": "This is the second item"}, {"title": "Third Item", "subtitle": "This is the third item"}]'
-></a-ar-list>
+></sds-list>
 </template>
 
 <template #code>
@@ -45,11 +45,11 @@ import "spatial-design-system/primitives/ar-list.js";
 ```
 
 ```html
-<a-ar-list 
+<sds-list 
     position="-0.3 1.6 -1"
     textcolor="white"
     items='[{"title": "First Item", "subtitle": "This is the first item"}, {"title": "Second Item", "subtitle": "This is the second item"}, {"title": "Third Item", "subtitle": "This is the third item"}]'
-></a-ar-list>
+></sds-list>
 ```
 
 </template>
@@ -67,7 +67,7 @@ This example shows how to customize the visual appearance of the list using the 
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
                 cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-list 
+    <sds-list 
         position="0 1.6 -1"
         type="card"
         color="#a4ffeb"
@@ -79,7 +79,7 @@ This example shows how to customize the visual appearance of the list using the 
             {"title": "Settings", "subtitle": "Adjust your preferences"},
             {"title": "Help", "subtitle": "Get support and documentation"}
         ]'
-    ></a-ar-list>
+    ></sds-list>
 </template>
 
 <template #code>
@@ -89,7 +89,7 @@ import "spatial-design-system/primitives/ar-list.js";
 ```
 
 ```html
-<a-ar-list 
+<sds-list 
     position="0 1.6 -1"
     type="card"
     color="#a4ffeb"
@@ -101,7 +101,7 @@ import "spatial-design-system/primitives/ar-list.js";
         {"title": "Settings", "subtitle": "Adjust your preferences"},
         {"title": "Help", "subtitle": "Get support and documentation"}
     ]'
-></a-ar-list>
+></sds-list>
 ```
 
 </template>
@@ -116,7 +116,7 @@ This example demonstrates how the list handles _long subtitles and varying width
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-list 
+    <sds-list 
         position="-1 1.56 -1"
         textcolor="white"
         size="small"
@@ -126,8 +126,8 @@ This example demonstrates how the list handles _long subtitles and varying width
             { "title": "Database Load", "subtitle": "Current utilization is at 68%, with slightly increased query times observed during peak traffic intervals."},
             { "title": "Last Backup", "subtitle": "The most recent backup was successfully completed at 02:30 AM."}
         ]'
-    ></a-ar-list>
-    <a-ar-list 
+    ></sds-list>
+    <sds-list 
         position="0.2 1.57 -1"
         textcolor="white"
         size="small"
@@ -137,7 +137,7 @@ This example demonstrates how the list handles _long subtitles and varying width
             { "title": "Database Load", "subtitle": "Current utilization is at 68%, with slightly increased query times observed during peak traffic intervals."},
             { "title": "Last Backup", "subtitle": "The most recent backup was successfully completed at 02:30 AM."}
         ]'
-    ></a-ar-list>
+    ></sds-list>
 </template>
 
 <template #code>
@@ -147,7 +147,7 @@ import "spatial-design-system/primitives/ar-list.js";
 ```
 
 ```html
-<a-ar-list 
+<sds-list 
     position="-1 1.5r -1"
     textcolor="white"
     size="small"
@@ -157,8 +157,8 @@ import "spatial-design-system/primitives/ar-list.js";
         { "title": "Database Load", "subtitle": "Current utilization is at 68%, with slightly increased query times observed during peak traffic intervals."},
         { "title": "Last Backup", "subtitle": "The most recent backup was successfully completed at 02:30 AM with no errors or missing data."}
     ]'
-></a-ar-list>
-<a-ar-list 
+></sds-list>
+<sds-list 
     position="0.2 1.57 -1"
     textcolor="white"
     size="small"
@@ -168,7 +168,7 @@ import "spatial-design-system/primitives/ar-list.js";
         { "title": "Database Load", "subtitle": "Current utilization is at 68%, with slightly increased query times observed during peak traffic intervals."},
         { "title": "Last Backup", "subtitle": "The most recent backup was successfully completed at 02:30 AM with no errors or missing data."}
     ]'
-></a-ar-list>
+></sds-list>
 ```
 
 </template>

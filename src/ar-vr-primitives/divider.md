@@ -29,14 +29,14 @@ Below is an example of the divider component.
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-<a-ar-divider
+<sds-divider
     position="0 1.6 -1"
     vertical="false"
     opacity="1"
     length="medium"
     thickness="0.003"
     color="#ECECEC"
-></a-ar-divider>
+></sds-divider>
 </template>
 
 <template #code>
@@ -46,14 +46,14 @@ import "spatial-design-system/primitives/ar-divider.js";
 ```
 
 ```html
-<a-ar-divider
+<sds-divider
     position="0 1.6 -1"
     vertical="false"
     opacity="1"
     length="medium"
     thickness="0.003"
     color="#ECECEC"
-></a-ar-divider>
+></sds-divider>
 ```
 
 </template>

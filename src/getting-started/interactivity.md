@@ -53,12 +53,12 @@ Once interactivity is set up, you can use predefined components that include ani
 <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
             cursor="rayOrigin: mouse; fuse: false;">
 </a-entity>
-<a-ar-switch
+<sds-switch
         position="0 1.6 -3"
         size="large"
         value="true"
         inset="true"
-    ></a-ar-switch>
+    ></sds-switch>
 </template>
 
 <template #code>
@@ -74,12 +74,12 @@ import 'spatial-design-system/primitives/ar-switch.js';
   cursor="rayOrigin: mouse; fuse: false;"
 >
 </a-entity>
-<a-ar-switch
+<sds-switch
   position="0 1.6 -3"
   size="large"
   value="true"
   inset="true"
-></a-ar-switch>
+></sds-switch>
 ```
 
 </template>
@@ -140,7 +140,7 @@ import 'spatial-design-system/components/finger-touch.js';
   </a-box>
 
   <!-- Applying finger-touch to button -->
-  <a-ar-button
+  <sds-button
     id="submitButton"
     position="0 1.2 -0.8"
     size="small"
@@ -148,7 +148,7 @@ import 'spatial-design-system/components/finger-touch.js';
     opacity="0.5"
     finger-touch
   >
-  </a-ar-button>
+  </sds-button>
 </a-scene>
 ```
 
@@ -171,7 +171,7 @@ import 'spatial-design-system/primitives/ar-button.js';
 ```html
 <a-scene auto-xr touch-raycaster>
   <!-- This button will be clickable by touch gestures -->
-  <a-ar-button position="0 1.5 -1" content="Button"></a-ar-button>
+  <sds-button position="0 1.5 -1" content="Button"></sds-button>
 </a-scene>
 ```
 

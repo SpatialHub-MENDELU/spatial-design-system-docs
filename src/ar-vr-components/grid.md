@@ -70,7 +70,7 @@ How the items are fitted is set by `sizing`:
 - `geometry` (default) – sets the `width` and `height` of the item's geometry. The primitive is kept, so a
   box stays a box with its depth. Items without geometry get a plane. The x/y scale of the item is reset to 1.
 - `scale` – keeps the item's geometry and scales the item (with its children) in x/y to fit its cell
-  while keeping its aspect ratio. Useful for composed primitives such as `a-ar-button`.
+  while keeping its aspect ratio. Useful for composed primitives such as `sds-button`.
 - `none` – only positions the items, their size is not changed.
 
 <ComponentExample :fixed="true">

@@ -26,7 +26,7 @@ If you need a one dimensional layout, you can use row or column container. Both 
 
 ## Example
 
-Below is an example of using row layout, `a-ar-row`. The column layout differs in direction (it is vertical) and it has tag name `a-ar-column`, [props](#props) are the same.
+Below is an example of using row layout, `sds-row`. The column layout differs in direction (it is vertical) and it has tag name `sds-column`, [props](#props) are the same.
 
 <ComponentExample :fixed="true">
 
@@ -34,11 +34,11 @@ Below is an example of using row layout, `a-ar-row`. The column layout differs i
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-row width="3" position="0 1.5 -3">
+    <sds-row width="3" position="0 1.5 -3">
         <a-box color="#018A6C"></a-box>
         <a-box color="#00C170"></a-box>
         <a-box color="#03FCC6"></a-box>
-    </a-ar-row>
+    </sds-row>
 </template>
 
 <template #code>
@@ -49,11 +49,11 @@ import "spatial-design-system/primitives/ar-list.js";
 ```
 
 ```html
-<a-ar-row width="3" position="0 1.5 -3">
+<sds-row width="3" position="0 1.5 -3">
   <a-box color="#018A6C"></a-box>
   <a-box color="#00C170"></a-box>
   <a-box color="#03FCC6"></a-box>
-</a-ar-row>
+</sds-row>
 ```
 
 </template>
@@ -68,5 +68,6 @@ import "spatial-design-system/primitives/ar-list.js";
 | _width_    | number   | 1       | Container's width.            |
 | _height_   | number   | 1       | Container's height.           |
 | _position_ | number[] | 0 0 0   | Sets container position.      |
-| _spacing_  | number   | 0       | Sets spacing between items.   |
-| _opacity_  | number   | 1       | Sets container's opacity.     |
+| _padding_  | vec2     | 10 10   | Total gaps between and around the items, in percent of the container's width and height. |
+| _color_    | string   | #fff    | Sets container's color. Visible only with _opacity_. |
+| _opacity_  | number   | 0       | Sets container's opacity.     |

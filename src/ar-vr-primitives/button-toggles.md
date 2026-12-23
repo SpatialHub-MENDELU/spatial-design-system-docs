@@ -35,7 +35,7 @@ This setup is useful for basic binary choices such as theme switching or mode se
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-buttontoggle
+    <sds-buttontoggle
         position="0 1.6 -1"
         buttons='[
             {"label": "LIGHT"},
@@ -45,7 +45,7 @@ This setup is useful for basic binary choices such as theme switching or mode se
         size="medium"
         mandatory="true"
         color="#03FCC6"
-    ></a-ar-buttontoggle>
+    ></sds-buttontoggle>
 </template>
 
 <template #code>
@@ -55,7 +55,7 @@ import "spatial-design-system/primitives/ar-button-toggle.js";
 ```
 
 ```html
-<a-ar-buttontoggle
+<sds-buttontoggle
     position="0 1.6 -1"
     buttons='[
         {"label": "LIGHT"},
@@ -65,7 +65,7 @@ import "spatial-design-system/primitives/ar-button-toggle.js";
     size="medium"
     mandatory="true"
     color="#03FCC6"
-></a-ar-buttontoggle>
+></sds-buttontoggle>
 ```
 
 </template>
@@ -83,7 +83,7 @@ Each button is defined with an icon reference, creating a compact and visually d
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-buttontoggle
+    <sds-buttontoggle
         position="0 1.6 -1"
         buttons='[
             {"icon": "/align-left.png"},
@@ -93,7 +93,7 @@ Each button is defined with an icon reference, creating a compact and visually d
         size="medium"
         color="#018A6C"
         multiple="true"
-    ></a-ar-buttontoggle>
+    ></sds-buttontoggle>
 </template>
 
 <template #code>
@@ -103,7 +103,7 @@ import "spatial-design-system/primitives/ar-button-toggle.js";
 ```
 
 ```html
-<a-ar-buttontoggle
+<sds-buttontoggle
     position="0 1.6 -1"
     buttons='[
         {"icon": "/align-left.png"},
@@ -113,7 +113,7 @@ import "spatial-design-system/primitives/ar-button-toggle.js";
     size="medium"
     color="#018A6C"
     multiple="true"
-></a-ar-buttontoggle>
+></sds-buttontoggle>
 ```
 
 </template>
@@ -135,7 +135,7 @@ Because `multiple` is set to false, only one button can be active at a time. Sel
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-buttontoggle
+    <sds-buttontoggle
         position="0 1.6 -1"
         buttons='[
             {"label": "LEFT", "icon": "/align-left.png", "iconpos": "right", "action": "aligntoleft"},
@@ -147,7 +147,7 @@ Because `multiple` is set to false, only one button can be active at a time. Sel
         mandatory="true"
         multiple="false"
         color="#03FCC6"
-    ></a-ar-buttontoggle>
+    ></sds-buttontoggle>
 </template>
 
 <template #code>
@@ -157,7 +157,7 @@ import "spatial-design-system/primitives/ar-button-toggle.js";
 ```
 
 ```html
-<a-ar-buttontoggle
+<sds-buttontoggle
     position="0 1.6 -1"
     buttons='[
         {"label": "LEFT", "icon": "/align-left.png", "iconpos": "right", "action": "aligntoleft"},
@@ -169,7 +169,7 @@ import "spatial-design-system/primitives/ar-button-toggle.js";
     mandatory="true"
     multiple="false"
     color="#03FCC6"
-></a-ar-buttontoggle>
+></sds-buttontoggle>
 ```
 
 </template>

@@ -23,14 +23,14 @@ import 'spatial-design-system/primitives/ar-button.js';
   <a-entity id="rig" hands> </a-entity>
 
   <!-- This button shows how to add interactive component to the scene -->
-  <a-ar-button
+  <sds-button
     finger-touch
     position="0 1.5 -0.5"
     content="Button"
     primary="#018A6C"
     textcolor="white"
     size="large"
-  ></a-ar-button>
+  ></sds-button>
 </a-scene>
 ```
 

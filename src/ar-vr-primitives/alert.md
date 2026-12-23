@@ -31,11 +31,11 @@ This example demonstrates the default usage of the alert component. It displays 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-alert 
+    <sds-alert 
         position="0 1.6 -1.5"
         mode="light"
         content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus! Eaque cupiditate minima, at placeat totam, magni doloremque veniam neque porro libero rerum unde voluptatem!" 
-    ></a-ar-alert>
+    ></sds-alert>
 </template>
 
 <template #code>
@@ -45,11 +45,11 @@ import "spatial-design-system/primitives/ar-alert.js";
 ```
 
 ```html
-<a-ar-alert 
+<sds-alert 
     position="0 1.6 -1.5"
     mode="light"
     content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus! Eaque cupiditate minima, at placeat totam, magni doloremque veniam neque porro libero rerum unde voluptatem!" 
-></a-ar-alert>
+></sds-alert>
 ```
 
 </template>
@@ -63,13 +63,13 @@ This example shows an alert with a title, outlined style, and close button enabl
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-alert 
+    <sds-alert 
         position="0 1.6 -1.5"
         title="Alert Title"
         content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus! Eaque cupiditate minima, at placeat totam, magni doloremque veniam neque porro libero rerum unde voluptatem!" 
         closable="true"
         outlined="true"
-    ></a-ar-alert>
+    ></sds-alert>
 </template>
 
 <template #code>
@@ -79,13 +79,13 @@ import "spatial-design-system/primitives/ar-alert.js";
 ```
 
 ```html
-<a-ar-alert 
+<sds-alert 
     position="0 1.6 -1.5"
     title="Alert Title"
     content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus! Eaque cupiditate minima, at placeat totam, magni doloremque veniam neque porro libero rerum unde voluptatem!" 
     closable="true"
     outlined="true"
-></a-ar-alert>
+></sds-alert>
 ```
 
 </template>
@@ -103,22 +103,22 @@ When state is defined, it overrides manual color configuration (_color_, _mode_)
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-alert 
+    <sds-alert 
         position="0 1.2 -1.5"
         title="Alert Title"
         content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus!" 
         state="error"
         outlined="true"
         closable="true"
-    ></a-ar-alert>
-        <a-ar-alert 
+    ></sds-alert>
+        <sds-alert 
         position="0 1.9 -1.5"
         title="Alert Title"
         content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus!" 
         state="warning"
         outlined="true"
         closable="true"
-    ></a-ar-alert>
+    ></sds-alert>
 </template>
 
 <template #code>
@@ -128,22 +128,22 @@ import "spatial-design-system/primitives/ar-alert.js";
 ```
 
 ```html
-<a-ar-alert 
+<sds-alert 
     position="0 1.2 -1.5"
     title="Alert Title"
     content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus!" 
     state="error"
     outlined="true"
     closable="true"
-></a-ar-alert>
-    <a-ar-alert 
+></sds-alert>
+    <sds-alert 
     position="0 1.9 -1.5"
     title="Alert Title"
     content="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus!" 
     state="warning"
     outlined="true"
     closable="true"
-></a-ar-alert>
+></sds-alert>
 ```
 
 </template>

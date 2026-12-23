@@ -34,7 +34,7 @@ This example demonstrates a default menu using a `grid` layout with custom backg
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-menu
+    <sds-menu
         position="0 1.6 -1"
         color="#ECECEC"
         items="[
@@ -43,7 +43,7 @@ This example demonstrates a default menu using a `grid` layout with custom backg
                     {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
                     {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
                 ]"
-    ></a-ar-menu>
+    ></sds-menu>
 </template>
 
 <template #code>
@@ -53,7 +53,7 @@ import "spatial-design-system/primitives/ar-menu.js";
 ```
 
 ```html
-<a-ar-menu
+<sds-menu
     position="0 1.6 -1"
     color="#ECECEC"
     items="[
@@ -62,7 +62,7 @@ import "spatial-design-system/primitives/ar-menu.js";
                 {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
                 {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
             ]"
-></a-ar-menu>
+></sds-menu>
 ```
 
 </template>
@@ -84,7 +84,7 @@ When the number of menu items exceeds six, the component automatically switches 
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-menu
+    <sds-menu
         position="0 1.6 -1"
         color="#ECECEC"
         items="[
@@ -97,7 +97,7 @@ When the number of menu items exceeds six, the component automatically switches 
                 ]"
         layout="circle"
         logoicon="/spatial-design-system-logo-light.png"
-    ></a-ar-menu>
+    ></sds-menu>
 </template>
 
 <template #code>
@@ -107,7 +107,7 @@ import "spatial-design-system/primitives/ar-menu.js";
 ```
 
 ```html
-<a-ar-menu
+<sds-menu
     position="0 1.6 -1"
     color="#ECECEC"
     items="[
@@ -120,7 +120,7 @@ import "spatial-design-system/primitives/ar-menu.js";
             ]"
     layout="circle"
     logoicon="/spatial-design-system-logo-light.png"
-></a-ar-menu>
+></sds-menu>
 ```
 
 </template>
@@ -145,7 +145,7 @@ In `single` and `multiple` modes, a `select` event is emitted when an item gets 
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-menu
+    <sds-menu
         position="-0.6 1.6 -1"
         color="#ECECEC"
         size="small"
@@ -156,8 +156,8 @@ In `single` and `multiple` modes, a `select` event is emitted when an item gets 
             {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
             {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
         ]"
-    ></a-ar-menu>
-    <a-ar-menu
+    ></sds-menu>
+    <sds-menu
         position="0 1.6 -1"
         color="#ECECEC"
         size="small"
@@ -168,8 +168,8 @@ In `single` and `multiple` modes, a `select` event is emitted when an item gets 
             {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
             {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
         ]"
-    ></a-ar-menu>
-    <a-ar-menu
+    ></sds-menu>
+    <sds-menu
         position="0.6 1.6 -1"
         color="#ECECEC"
         size="small"
@@ -180,7 +180,7 @@ In `single` and `multiple` modes, a `select` event is emitted when an item gets 
             {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
             {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
         ]"
-    ></a-ar-menu>
+    ></sds-menu>
 </template>
 
 <template #code>
@@ -188,13 +188,13 @@ In `single` and `multiple` modes, a `select` event is emitted when an item gets 
 ```js
 import "spatial-design-system/primitives/ar-menu.js";
 
-const menu = document.querySelector("a-ar-menu[selectionmode='multiple']");
+const menu = document.querySelector("sds-menu[selectionmode='multiple']");
 menu.addEventListener("select", (e) => console.log("selected", e.detail.item.title, e.detail.selectedItems));
 menu.addEventListener("deselect", (e) => console.log("unselected", e.detail.item.title, e.detail.selectedItems));
 ```
 
 ```html
-<a-ar-menu
+<sds-menu
     position="-0.6 1.6 -1"
     color="#ECECEC"
     size="small"
@@ -205,8 +205,8 @@ menu.addEventListener("deselect", (e) => console.log("unselected", e.detail.item
         {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
         {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
     ]"
-></a-ar-menu>
-<a-ar-menu
+></sds-menu>
+<sds-menu
     position="0 1.6 -1"
     color="#ECECEC"
     size="small"
@@ -217,8 +217,8 @@ menu.addEventListener("deselect", (e) => console.log("unselected", e.detail.item
         {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
         {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
     ]"
-></a-ar-menu>
-<a-ar-menu
+></sds-menu>
+<sds-menu
     position="0.6 1.6 -1"
     color="#ECECEC"
     size="small"
@@ -229,7 +229,7 @@ menu.addEventListener("deselect", (e) => console.log("unselected", e.detail.item
         {'color':'#33658A','icon':'/profile.png','title':'Profile','textColor':'white'},
         {'color':'#9966CC','icon':'/contact.png','title':'Contact','textColor':'white'}
     ]"
-></a-ar-menu>
+></sds-menu>
 ```
 
 </template>
@@ -243,7 +243,7 @@ A menu often combines items that represent a state (e.g. an open tool) with item
 The selection can also be changed from code by emitting `select-item` and `deselect-item` on the menu. Identify the item by its `index` (position in the `items` prop) or by its `title`. They work like a click, so the menu emits the usual `select`/`deselect` events. In `single` mode, `select-item` first unselects the previously selected item. Selecting an item that is already selected, or deselecting one that isn't, does nothing. If an item can't stay selected (`basic` mode or `selectable: false`), `select-item` highlights it briefly and emits `select`.
 
 ```html
-<a-ar-menu
+<sds-menu
     id="tools"
     selectionmode="single"
     items="[
@@ -252,7 +252,7 @@ The selection can also be changed from code by emitting `select-item` and `desel
         {'title':'Previous','icon':'/prev.png','selectable':false},
         {'title':'Next','icon':'/next.png','selectable':false}
     ]"
-></a-ar-menu>
+></sds-menu>
 ```
 
 ```js
@@ -280,7 +280,7 @@ The first menu uses three columns (gridcolumns="3"), resulting in a horizontal l
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
               cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-menu
+    <sds-menu
         position="-0.3 1.6 -1"
         color="#ECECEC"
         items="[
@@ -291,8 +291,8 @@ The first menu uses three columns (gridcolumns="3"), resulting in a horizontal l
         size="small"
         layout="grid"
         gridcolumns="3"
-    ></a-ar-menu>
-    <a-ar-menu
+    ></sds-menu>
+    <sds-menu
         position="0.29 1.6 -1"
         color="#00BA92"
         activecolor="#03FCC6"
@@ -304,7 +304,7 @@ The first menu uses three columns (gridcolumns="3"), resulting in a horizontal l
         size="small"
         layout="grid"
         gridcolumns="1"
-    ></a-ar-menu>
+    ></sds-menu>
 </template>
 
 <template #code>
@@ -314,7 +314,7 @@ import "spatial-design-system/primitives/ar-menu.js";
 ```
 
 ```html
-<a-ar-menu
+<sds-menu
     position="-0.3 1.6 -1"
     color="#ECECEC"
     items="[
@@ -325,8 +325,8 @@ import "spatial-design-system/primitives/ar-menu.js";
     size="small"
     layout="grid"
     gridcolumns="3"
-></a-ar-menu>
-<a-ar-menu
+></sds-menu>
+<sds-menu
     position="0.29 1.6 -1"
     color="#00BA92"
     activecolor="#03FCC6"
@@ -338,7 +338,7 @@ import "spatial-design-system/primitives/ar-menu.js";
     size="small"
     layout="grid"
     gridcolumns="1"
-></a-ar-menu>
+></sds-menu>
 ```
 
 </template>
@@ -355,7 +355,7 @@ import "spatial-design-system/primitives/ar-menu.js";
 | _position_    | number[]                       | 0 0 0   | Sets the position of the menu in 3D space (x, y, z). |
 | _color_       | string (blue, #fff)          | #0091E3 | Base color of the menu, applied to background and elements. |
 | _activecolor_ | string(red, #fff)            | #C1080C | Color applied to an item when it is active or selected. |
-| _itemopacity_ | number                         | 1       | Controls the opacity of individual menu items. |
+| _itemsopacity_ | number                         | 1       | Controls the opacity of individual menu items. |
 | _menuopacity_ | number                         | 1       | Controls the transparency of the entire menu, including its background. |
 | _items_       | string (JSON)                  | ""      | Defines menu items. Each item can include icon, title, color, textColor and selectable (set `false` for action items that never stay selected, see [Action Items](#action-items-and-programmatic-selection)). Example: `[{ "icon": "home.svg", "title": "Home", "color": "red", "textColor": "white" }]`. |
 | _clickable_    | boolean                       | true    | Enables or disables interaction with menu items. |

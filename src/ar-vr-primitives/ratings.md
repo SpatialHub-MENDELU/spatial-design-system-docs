@@ -34,10 +34,10 @@ The first example demonstrates a basic interactive ratings component with the de
 <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
             cursor="rayOrigin: mouse; fuse: false;">
 </a-entity>
-<a-ar-ratings 
+<sds-ratings 
     position="0 1.6 -1"
     color="#ECECEC"
-></a-ar-ratings>
+></sds-ratings>
 </template>
 
 <template #code>
@@ -47,10 +47,10 @@ import "spatial-design-system/primitives/ar-ratings.js";
 ```
 
 ```html
-<a-ar-ratings 
+<sds-ratings 
     position="0 1.6 -1"
     color="#ECECEC"
-></a-ar-ratings>
+></sds-ratings>
 ```
 
 </template>
@@ -66,12 +66,12 @@ The rating is displayed but cannot be changed by the user. This is useful for sh
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-ratings 
+    <sds-ratings 
         position="0 1.6 -1" 
         activecolor="#FFD700" 
         color="#CCCCCC"
         readonly="true"
-    ></a-ar-ratings>
+    ></sds-ratings>
 </template>
 
 <template #code>
@@ -81,12 +81,12 @@ import "spatial-design-system/primitives/ar-ratings.js";
 ```
 
 ```html
-<a-ar-ratings 
+<sds-ratings 
     position="0 1.6 -1" 
     activecolor="#FFD700" 
     color="#CCCCCC"
     readonly="true"
-></a-ar-ratings>
+></sds-ratings>
 ```
 
 </template>
@@ -104,7 +104,7 @@ This example demonstrates customization of the ratings component, including adju
     <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
                 cursor="rayOrigin: mouse; fuse: false;">
     </a-entity>
-    <a-ar-ratings 
+    <sds-ratings 
         position="0 1.6 -1" 
         activecolor="#FFD700" 
         color="#CCCCCC"
@@ -112,7 +112,7 @@ This example demonstrates customization of the ratings component, including adju
         size="small"
         length="10"
         value="7"
-    ></a-ar-ratings>
+    ></sds-ratings>
 </template>
 
 <template #code>
@@ -122,7 +122,7 @@ import "spatial-design-system/primitives/ar-ratings.js";
 ```
 
 ```html
-<a-ar-ratings 
+<sds-ratings 
     position="0 1.6 -1" 
     activecolor="#FFD700" 
     color="#CCCCCC"
@@ -130,7 +130,7 @@ import "spatial-design-system/primitives/ar-ratings.js";
     size="small"
     length="10"
     value="7"
-></a-ar-ratings>
+></sds-ratings>
 ```
 
 </template>

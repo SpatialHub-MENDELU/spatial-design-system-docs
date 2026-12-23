@@ -41,7 +41,7 @@ However, we have prepared an experimental primitive to simulate a bottom sheet m
 AR mode, you will need a WebXR overlay element. We will add details later.
 
 ```html
-<a-bottom-sheet-menu
+<sds-bottom-sheet-menu
   title="App menu"
   items="[
             {icon: '/start', title: 'Start'},
@@ -49,5 +49,5 @@ AR mode, you will need a WebXR overlay element. We will add details later.
             {icon: '/exit', title: 'Exit'}
         ]"
 >
-</a-bottom-sheet-menu>
+</sds-bottom-sheet-menu>
 ```

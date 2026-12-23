@@ -29,11 +29,11 @@ The first example demonstrates the basic usage of the progress bar component. It
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-progressbar
+    <sds-progressbar
         position="0 1.5 -3"
         value="60"
         textvisibility="true"
-    ></a-ar-progressbar>
+    ></sds-progressbar>
 </template>
 
 <template #code>
@@ -43,11 +43,11 @@ import "spatial-design-system/primitives/ar-progressbar.js";
 ```
 
 ```html
-<a-ar-progressbar
+<sds-progressbar
     position="0 1.5 -3"
     value="60"
     textvisibility="true"
-></a-ar-progressbar>
+></sds-progressbar>
 ```
 
 </template>
@@ -61,21 +61,21 @@ The next example demonstrates different component __states__. The first progress
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-progressbar
+    <sds-progressbar
         position="0 2 -3"
         value="85"
         textvisibility="true"
         state="error"
         rounded="true"
         reversed="true"
-    ></a-ar-progressbar>
-    <a-ar-progressbar
+    ></sds-progressbar>
+    <sds-progressbar
         position="0 1.3 -3"
         value="40"
         textvisibility="true"
         state="warning"
         rounded="true"
-    ></a-ar-progressbar>
+    ></sds-progressbar>
 </template>
 
 <template #code>
@@ -85,22 +85,22 @@ import "spatial-design-system/primitives/ar-progressbar.js";
 ```
 
 ```html
-<a-ar-progressbar
+<sds-progressbar
     position="0 2 -3"
     value="85"
     textvisibility="true"
     state="error"
     rounded="true"
     reversed="true"
-></a-ar-progressbar>
+></sds-progressbar>
 
-<a-ar-progressbar
+<sds-progressbar
     position="0 1.3 -3"
     value="40"
     textvisibility="true"
     state="warning"
     rounded="true"
-></a-ar-progressbar>
+></sds-progressbar>
 ```
 
 </template>
@@ -113,13 +113,13 @@ The final example demonstrates the use of the __mode__ property. The progress ba
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-ar-progressbar
+    <sds-progressbar
         position="0 1.5 -3"
         value="60"
         textvisibility="false"
         mode="light"
         rounded="true"
-    ></a-ar-progressbar>
+    ></sds-progressbar>
 </template>
 
 <template #code>
@@ -129,13 +129,13 @@ import "spatial-design-system/primitives/ar-progressbar.js";
 ```
 
 ```html
-<a-ar-progressbar
+<sds-progressbar
     position="0 1.5 -3"
     value="60"
     textvisibility="false"
     mode="light"
     rounded="true"
-></a-ar-progressbar>
+></sds-progressbar>
 ```
 
 </template>
