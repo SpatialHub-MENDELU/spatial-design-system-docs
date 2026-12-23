@@ -38,7 +38,7 @@ import 'spatial-design-system/primitives/ar-button.js';
 
 | Event   | Parameters            | Description                                                                                                        |
 | ------- | --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `click` | `{ el: HTMLElement }` | Emitted on the first visible intersected entity when a screen tap occurs. The `el` is the entity that was clicked. |
+| `click` | `{ el: HTMLElement, intersection: Intersection }` | Emitted on the first visible intersected entity when a screen tap occurs. The `el` is the entity that was clicked, `intersection` is the three.js intersection (`point`, `object`, `distance`, …). |
 
 ## Features
 

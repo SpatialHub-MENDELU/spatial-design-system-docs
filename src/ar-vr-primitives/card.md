@@ -147,7 +147,7 @@ import "spatial-design-system/primitives/ar-card.js";
 |-------------|-----------------------------|---------|---------------------------------------------------------------------------------------------------|
 | _visible_   | boolean                     | true    | Controls the card's visibility. When `true`, the card is visible; when `false`, it is hidden. |
 | _position_  | number[]                    | 0 0 0   | Specifies the card's position.             |
-| _opacity_   | number                      | 1       | Specifies the opacity of the component.    |
+| _opacity_   | number                      | 1       | Specifies the opacity of the component. When several translucent cards overlap, set `renderer="sortTransparentObjects: true"` on the scene to blend them in the correct order.    |
 | _mode_      | string (light, dark)        | ""      | Specifies the color scheme of the card, supporting either a `light` or `dark` theme. |
 | _color_     | string (blue, #fff)       | #00BA92 | Defines the primary color of the card, affecting elements such as text and background.   |
 | _textcolor_ | string                      | black   | Specifies the color of the card's text. If the contrast with the background is insufficient, the text color will __not__ be applied.                                              |

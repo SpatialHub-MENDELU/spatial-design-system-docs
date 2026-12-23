@@ -164,7 +164,7 @@ NPC moves randomly within a defined area.
 ```
 
 ### **Vertical movement and gravity:**
-- `allowGravity`: Applies gravity to the NPC (default value: `true`). When disabled, the NPC can fly.
+- `allowGravity`: Applies gravity to the NPC (default value: `true`). When disabled, the NPC keeps its current height, or flies to the height of its points if `altitude` is enabled.
 ```html
 <a-entity
   npc-walk="
@@ -366,6 +366,19 @@ The `yMin` and `yMax` properties are only applied if the `altitude` property is 
   "
 ></a-entity>
 ```
+Two consecutive random points can be very close to each other, which makes a fast NPC look like it is vibrating in one place. Set `minDistanceForRandomMovement` to always pick a point at least that far from the NPC (default value: `0`). The distance is horizontal unless `altitude` is enabled. If no point of the area is far enough, the NPC goes to the farthest corner of the area.
+```html
+<a-entity
+  npc-walk="
+    type: randomMoving;
+    xMin: -5;
+    xMax: 5;
+    zMin: -5;
+    zMax: 5;
+    minDistanceForRandomMovement: 3;
+  "
+></a-entity>
+```
 
 ## Features 
 - add `walkClipName` and `idleClipName` for animations
@@ -440,8 +453,9 @@ To create a functional NPC character, we strongly recommend using a parent-child
 | _altitude_           | boolean                     | false                             | If `altitude` is true, the character adjusts its height to reach the target’s exact position.                                      | All types    |
 | _pauseAtPoints_        | number                      | 0                                 | Duration (in seconds) the NPC waits after reaching each point.                                                                                                                                           | All types    |
 | _waitBeforeStart_      | number                      | 0                                 | Delay (in seconds) before the NPC begins moving when initialized.                                                                                                                                        | All types    |
-| _horizontalPointTolerance_ | number                      | 0.1                               | Tolerance distance on the X and Z axes to consider the NPC has reached the target position. Used when altitude is false. | All types    |
-| _verticalPointTolerance_   | number                      | 0.1                               | 3D tolerance distance (X, Y, Z) to consider the NPC has reached the target position. Used when altitude is true.         | All types    |
+| _horizontalPointTolerance_ | number                      | 0.1                               | Tolerance distance on the X and Z axes to consider the NPC has reached the target position. Always used. | All types    |
+| _verticalPointTolerance_   | number                      | 0.1                               | Tolerance distance on the Y axis to consider the NPC has reached the target position. Used only when `altitude` is true.       | All types    |
+| _allowGravity_         | boolean                     | true                              | If false, the NPC is not affected by gravity: it keeps its current height, or flies to the height of its points if `altitude` is true. | All types    |
 | _allowRotation_        | boolean                     | true                              | When true, it allows the NPC to rotate smoothly in the direction of movement.                                                                                                                            | All types    |
 | _rotationSpeed_        | number                      | 500                               | Speed at which the NPC rotates toward its walking direction (degrees per second).                                                                                                                        | All types    |
 | _type_                 | enum (randomMoving, points) | points                      | Defines how the character moves.  |    |
@@ -449,12 +463,15 @@ To create a functional NPC character, we strongly recommend using a parent-child
 | _cyclePath_            | boolean                     | true                              | If true, the NPC loops back to the first point after reaching the last one, forming a continuous cycle.         | points       |
 | _randomizePointsOrder_ | boolean                     | false                             | If true, the NPC visits defined points in a random sequence instead of the defined order.                                                                                                                | points       |
 | _stopAtLastPoint_      | boolean                     | false                             | If true, the NPC stops moving after reaching the last point in the sequence. Forces `randomizePointsOrder` to false.                                                                     | points       |
+| _slowDownRadius_       | number                      | 1.5                               | Distance from a point where the NPC stops (the last point with `stopAtLastPoint`, or any point with `pauseAtPoints`) at which it starts to slow down. | All types    |
+| _minSlowdownSpeed_     | number                      | 0.5                               | Minimum speed (in units per second) the NPC slows down to when approaching a point where it stops. | All types    |
 | _xMin_                 | number                      | -5                                | Minimum allowed position along the X-axis.                                                 | randomMoving |
 | _xMax_                 | number                      | 5                                 | Maximum allowed position along the X-axis.                                           | randomMoving |
 | _zMin_                 | number                      | -5                                | Minimum allowed position along the Z-axis.                                    | randomMoving |
 | _zMax_                 | number                      | 5                                 | Maximum allowed position along the Z-axis.                                      | randomMoving |
 | _yMin_                 | number                      | 0                                 | Minimum allowed position along the Y-axis. Applied only when `altitude` is true.                                | randomMoving |
 | _yMax_                 | number                      | 5                                 | Maximum allowed position along the Y-axis. Applied only when `altitude` is true.                                     | randomMoving |
+| _minDistanceForRandomMovement_ | number                      | 0                                 | Minimum distance between the NPC and its next random point. Horizontal unless `altitude` is true. | randomMoving |
 
 ## Events
 
