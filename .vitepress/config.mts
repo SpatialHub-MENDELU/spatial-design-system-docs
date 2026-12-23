@@ -223,6 +223,7 @@ export default defineConfig({
         items: [
           { text: 'Setup game project', link: '/game-components/setup' },
           { text: 'walk', link: '/game-components/walk' },
+          { text: 'jump', link: '/game-components/jump' },
           { text: 'fly', link: '/game-components/fly' },
           { text: 'game-view', link: '/game-components/game-view' },
           { text: 'npc-walk', link: '/game-components/npc-walk' },
