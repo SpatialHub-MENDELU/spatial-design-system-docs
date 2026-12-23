@@ -40,7 +40,7 @@ npm install aframe@1.7
 
 ## Names of elements
 
-All elements start with `sds-`, e.g. `<sds-button>`. The former names with `a-ar-`, e.g. `<a-ar-button>`, still work and are the same elements.
+All elements start with `sds-`, e.g. `<sds-button>`. The former names with `a-ar-` were removed in version 2.0, see [Migration to 2.0](/getting-started/migration-v2).
 
 In Vue.js, mark the elements as custom elements in `vite.config.js`:
 

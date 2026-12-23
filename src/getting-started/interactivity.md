@@ -20,160 +20,82 @@ onMounted(async () => {
 
 # {{ $frontmatter.title }}
 
-This section explains how to enable interactivity for components in the Spatial Design System. Most UI elements, such as buttons, switches, and text fields, should be interactive and respond to user actions with animations and visual feedback. Below, you will find the necessary setup and an explanation of how interaction works in the AR/VR environment.
+Add the [interaction](/ar-vr-components/interaction) component to the scene. UI elements then react to a mouse, a touchscreen, controllers and hands.
 
-## Enabling interactivity on Desktop (mouse)
-
-To enable interactivity, a mechanism must be set up to detect user interactions. This is achieved using a raycaster and a cursor. The following code snippet enables this functionality:
-
-```html
-<a-entity
-  id="mouseRaycaster"
-  raycaster="objects: .clickable"
-  cursor="rayOrigin: mouse; fuse: false;"
->
-</a-entity>
-```
-
-### Explanation
-
-- `<a-entity id="mouseRaycaster">`— Defines an entity in the scene that will handle interaction.
-- `raycaster="objects: .clickable"` — Activates a raycasting system that continuously checks for interactions with objects tagged as interactive.
-- `cursor="rayOrigin: mouse; fuse: false;"` — Adds a cursor that follows the mouse. The `fuse: false` setting means interactions will only happen on click rather than after a delay.
-
-This setup ensures that only components designed for interaction (those with assigned animations or behaviors) will respond to user actions. If an object has no defined animations or interaction logic, it will remain inactive, preventing unintended behavior.
-
-### Example: Interactive Switch
-
-Once interactivity is set up, you can use predefined components that include animations and interactions. Here’s an example of an interactive switch:
+## Setup
 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-<a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-            cursor="rayOrigin: mouse; fuse: false;">
-</a-entity>
-<sds-switch
-        position="0 1.6 -3"
-        size="large"
-        value="true"
-        inset="true"
-    ></sds-switch>
+<sds-switch position="0 1.6 -3" size="large" value="true" inset="true"></sds-switch>
 </template>
 
 <template #code>
 
 ```js
-import 'spatial-design-system/primitives/ar-switch.js';
+import "spatial-design-system/components/interaction.js";
+import "spatial-design-system/primitives/ar-switch.js";
 ```
 
 ```html
-<a-entity
-  id="mouseRaycaster"
-  raycaster="objects: .clickable"
-  cursor="rayOrigin: mouse; fuse: false;"
->
-</a-entity>
-<sds-switch
-  position="0 1.6 -3"
-  size="large"
-  value="true"
-  inset="true"
-></sds-switch>
-```
-
-</template>
-
-</ComponentExample>
-
-By default, this switch will respond to user clicks, triggering animations and changes in state to create a smooth and interactive experience.
-
-In the next section, **Primitives**, you will find more details on using interactive elements within your projects.
-
-
-## Enabling interactivity using controllers (VR headsets)
-
-First, you should enable XR mode using the [auto-xr](/ar-vr-components/auto-xr) component.
-Also, you should configure the [controllers](/ar-vr-components/controllers) component. 
-
-Then, use [vr-interactive](/ar-vr-components/vr-interactive) component to enable interaction with objects.
-
-See [controllers usage tips](/ar-vr-components/controllers.html#usage-tips) and 
-[vr-interactive usage tips](/ar-vr-components/vr-interactive.html#usage-with-controllers).
-
-
-## Enabling interactivity using hands (AR headsets)
-
-You can interact with objects using hand gestures. This section explains how to properly set up the environment to enable gestures such as `pinch` for stretching or moving objects, and `finger touch` for pressing primitives with your hand.
-
-Since these components are made for AR/VR apps, the `autoXr` component provides the option to set the app to the desired mode. Additionally, you must insert an entity with the `rig` ID and assign the `hands` component to it. Without this initial setup, hand-based interactions will not work.
-
-Once the basic setup is complete, you can insert objects into the scene according to your needs and assign components such as `finger-touch` (which emits `click` events), `stretchable` (which emits `stretch-*` events), or `hands-hoverable` (which provides a hovering effect and emits `hover-*` events). If you want to grab and drop objects, you can use the `grabbable` component, which is provided by A-Frame and has a different API than the other components.
-
-<ComponentExample :fixed="true" :hideOutput="true">
-<template #code>
-
-```js
-import 'spatial-design-system/components/autoXr.js';
-import 'spatial-design-system/components/ar/hands.js';
-import 'spatial-design-system/components/hands-hoverable.js';
-import 'spatial-design-system/components/stretchable.js';
-import 'spatial-design-system/components/finger-touch.js';
-```
-
-```html
-<a-scene auto-xr>
-  <a-entity id="rig" hands></a-entity>
-  <!-- Objects to interact with -->
-
-  <!-- Applying interactive components to basic box -->
-  <a-box
-    position="0.5 1.2 -0.8"
-    depth="0.5"
-    height="0.5"
-    width="0.5"
-    opacity="0.5"
-    grabbable
-    stretchable="mode: scale"
-    hands-hoverable
-  >
-  </a-box>
-
-  <!-- Applying finger-touch to button -->
-  <sds-button
-    id="submitButton"
-    position="0 1.2 -0.8"
-    size="small"
-    content="Submit"
-    opacity="0.5"
-    finger-touch
-  >
-  </sds-button>
+<a-scene interaction>
+  <sds-switch position="0 1.6 -3" size="large" value="true" inset="true"></sds-switch>
 </a-scene>
 ```
 
 </template>
+
 </ComponentExample>
 
-## Enabling interactivity on mobile devices (touch)
+This is enough for a mouse and a touchscreen, also for touches in an AR session.
 
-To enable interaction on mobile devices, you must apply the `touch-raycaster` component to the scene element. This allows you to press buttons by touching elements on the screen.
+## Controllers and hands
 
-<ComponentExample :fixed="true" :hideOutput="true">
-<template #code>
+For a headset, enter XR by [auto-xr](/ar-vr-components/auto-xr) and add [controllers](/ar-vr-components/controllers) and [hands](/ar-vr-components/hands) to an entity with the id `rig`. Users can then switch between them.
 
 ```js
-import 'spatial-design-system/components/autoXr.js';
-import 'spatial-design-system/components/ar/touch-raycaster.js';
-import 'spatial-design-system/primitives/ar-button.js';
+import "spatial-design-system/components/autoXr.js";
+import "spatial-design-system/components/interaction.js";
+import "spatial-design-system/components/controllers.js";
+import "spatial-design-system/components/ar/hands.js";
+import "spatial-design-system/primitives/ar-button.js";
 ```
 
 ```html
-<a-scene auto-xr touch-raycaster>
-  <!-- This button will be clickable by touch gestures -->
-  <sds-button position="0 1.5 -1" content="Button"></sds-button>
+<a-scene auto-xr interaction>
+  <a-entity id="rig" controllers hands>
+    <a-camera></a-camera>
+  </a-entity>
+
+  <sds-button position="0 1.5 -0.5" content="Button"></sds-button>
 </a-scene>
 ```
 
-</template>
-</ComponentExample>
+## Other elements
+
+UI elements are interactive by themselves. For other elements, choose what they can do:
+
+| Component                                    | What it adds                                            | Devices            |
+| -------------------------------------------- | ------------------------------------------------------- | ------------------ |
+| [clickable](/ar-vr-components/clickable)     | Clicks and a press animation                            | all                |
+| [hoverable](/ar-vr-components/hoverable)     | Highlight under the pointer                             | all but touchscreen |
+| [draggable](/ar-vr-components/draggable)     | Moving and rotating                                     | controllers, hands |
+| [stretchable](/ar-vr-components/stretchable) | Resizing by the corners                                 | controllers, hands |
+
+They can be combined:
+
+```html
+<a-box position="0 1.3 -0.5" width="0.3" height="0.3" depth="0.3" clickable hoverable draggable></a-box>
+```
+
+## Reacting to users
+
+All devices send the same events with the same `detail`:
+
+```js
+box.addEventListener("click", (event) => {
+  console.log(event.detail.source); // "mouse", "touch", "controller" or "hand"
+});
+```
+
+See [all events](/ar-vr-components/interaction#events).

@@ -64,9 +64,6 @@ This example shows how to customize the visual appearance of the list using the 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-                cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-list 
         position="0 1.6 -1"
         type="card"

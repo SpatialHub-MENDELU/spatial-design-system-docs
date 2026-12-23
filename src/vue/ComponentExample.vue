@@ -45,6 +45,8 @@ function selectTab(tab: Tab) {
 }
 
 onMounted(async () => {
+  // It has to be registered before the scene is created
+  if (!props.hideOutput) await import('spatial-design-system/components/interaction.js');
   isAframeImported.value = true;
   if (props.hideOutput) return;
 
@@ -130,6 +132,7 @@ function moveCamera(direction: CameraMoveDirection) {
     >
       <a-scene
         embedded
+        interaction
         xr-mode-ui="enabled: false"
         :device-orientation-permission-ui="{ enabled: false }"
         ref="aframeScene"

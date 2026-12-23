@@ -12,7 +12,7 @@ You can run your app on desktop by starting the development server with the foll
 npm run dev
 ```
 
-Also, you should enable mouse interactions based on the instructions provided in the [Interactivity](/getting-started/interactivity) section of our documentation. This will allow you to test your app's interactivity using a mouse.
+With the [interaction](/getting-started/interactivity) component on the scene, you can test your app with a mouse.
 
 You should use a Chromium-based browser, such as Google Chrome or Microsoft Edge, to run your app on desktop. These browsers provide the best support for WebXR and related technologies, ensuring that you can fully experience the features of your AR/VR application.
 

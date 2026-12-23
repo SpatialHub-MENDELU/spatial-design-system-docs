@@ -29,9 +29,6 @@ The first example demonstrates a simple usage of the tabs component. Each tab is
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-                cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <a-entity id="tab-content-1" position="0 1.45 -1" visible="false">
         <a-image src="/first-slide.jpg" width="1.25" height="0.8"></a-image>
     </a-entity>
@@ -87,9 +84,6 @@ The second example showcases how the tabs component can be used with fully custo
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-                cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <a-entity id="tab-content-4" position="0 1.2 -1" visible="false">
         <a-sphere color="#6bec6f" position="0 0 -2" radius="0.8"></a-sphere>
     </a-entity>

@@ -87,6 +87,10 @@ export default defineConfig({
             link: '/getting-started/running-on-devices',
           },
           { text: 'Testing', link: '/getting-started/testing' },
+          {
+            text: 'Migration to 2.0',
+            link: '/getting-started/migration-v2',
+          },
         ],
       },
       {
@@ -131,53 +135,20 @@ export default defineConfig({
         text: 'Interactivity',
         collapsed: true,
         items: [
+          { text: 'interaction', link: '/ar-vr-components/interaction' },
+          { text: 'clickable', link: '/ar-vr-components/clickable' },
+          { text: 'hoverable', link: '/ar-vr-components/hoverable' },
+          { text: 'draggable', link: '/ar-vr-components/draggable' },
+          { text: 'stretchable', link: '/ar-vr-components/stretchable' },
+          { text: 'controllers', link: '/ar-vr-components/controllers' },
+          { text: 'hands', link: '/ar-vr-components/hands' },
           {
-            text: 'Controllers',
-            items: [
-              {
-                text: 'Setup controllers',
-                link: '/ar-vr-components/controllers',
-              },
-              {
-                text: 'controller-teleport',
-                link: '/ar-vr-components/controller-teleport',
-              },
-              {
-                text: 'controller-movement',
-                link: '/ar-vr-components/controller-movement',
-              },
-            ],
+            text: 'controller-teleport',
+            link: '/ar-vr-components/controller-teleport',
           },
           {
-            text: 'Hands',
-            items: [
-              { text: 'Setup hands', link: '/ar-vr-components/hands' },
-              {
-                text: 'hands-hoverable',
-                link: '/ar-vr-components/hands-hoverable',
-              },
-              { text: 'finger-touch', link: '/ar-vr-components/finger-touch' },
-              { text: 'grabbable', link: '/ar-vr-components/grabbable' },
-            ],
-          },
-          {
-            text: 'Shared',
-            items: [
-              {
-                text: 'vr-interactive',
-                link: '/ar-vr-components/vr-interactive',
-              },
-              { text: 'stretchable', link: '/ar-vr-components/stretchable' },
-            ],
-          },
-          {
-            text: 'Touchscreen',
-            items: [
-              {
-                text: 'touch-raycaster',
-                link: '/ar-vr-components/touch-raycaster',
-              },
-            ],
+            text: 'controller-movement',
+            link: '/ar-vr-components/controller-movement',
           },
         ],
       },
@@ -208,8 +179,8 @@ export default defineConfig({
             link: '/ar-vr-components/follow-camera',
           },
           {
-            text: 'Attaching to controller',
-            link: '/ar-vr-components/controller-attach',
+            text: 'Attaching to controller or hand',
+            link: '/ar-vr-components/attach-to',
           },
           {
             text: 'Attaching to element',

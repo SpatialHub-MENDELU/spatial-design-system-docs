@@ -55,19 +55,19 @@ export const lessonsData: ILessonVariants[] = [
     vueVariant: {
       content: {
         intro: `<p>
-        Welcome to this lesson on the <span>AR Button Component</span>! In this course, you will learn how to use and customize the <span>&lt;a-ar-button&gt;</span> component from the Spatial Design System. This button is designed for AR environments and provides a visually cohesive, interactive experience.
+        Welcome to this lesson on the <span>AR Button Component</span>! In this course, you will learn how to use and customize the <span>&lt;sds-button&gt;</span> component from the Spatial Design System. This button is designed for AR environments and provides a visually cohesive, interactive experience.
       </p>`,
       whatYouWillLearn: `
       <p>By the end of this lesson, you will:</p>
             <ul class="lesson-detail--list">
-              <li>Understand the purpose of the <span>&lt;a-ar-button&gt;</span> component,</li>
+              <li>Understand the purpose of the <span>&lt;sds-button&gt;</span> component,</li>
               <li>Learn how to customize the button’s size, color, text, and visibility.</li>
               <li>Explore different styles such as rounded, uppercase, outline, and text-only.</li>
               <li>Use the button to trigger interactions in an AR scene.</li>
             </ul>
       `,
       howDoesItWork: `
-      <p>The <span>&lt;a-ar-button&gt;</span> component acts as an interactive button that can be placed anywhere in a 3D or AR scene. It behaves similarly to standard HTML buttons but includes additional customization options to fit AR environments.</p>
+      <p>The <span>&lt;sds-button&gt;</span> component acts as an interactive button that can be placed anywhere in a 3D or AR scene. It behaves similarly to standard HTML buttons but includes additional customization options to fit AR environments.</p>
       `,
       props: `<table tabindex="0"><thead><tr><th>Property</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><em>visible</em></td><td>boolean</td><td>true</td><td>Controls the button's visibility. When <code>true</code>, the button is visible; when <code>false</code>, it is hidden.</td></tr><tr><td><em>size</em></td><td>enum (small, medium, large)</td><td>medium</td><td>Sets the button's size, adjusting padding, font size, and layout compactness accordingly.</td></tr><tr><td><em>position</em></td><td>number[]</td><td>0 0 0</td><td>Specifies the button's position.</td></tr><tr><td><em>primary</em></td><td>string (blue, #fff)</td><td>#00BA92</td><td>Defines the primary color of the button (affecting text, background, icon background).</td></tr><tr><td><em>text</em></td><td>string</td><td>""</td><td>Sets the button's label text, such as "Open dialog" or "Close".</td></tr><tr><td><em>textcolor</em></td><td>string</td><td>black</td><td>Specifies the color of the button's text.</td></tr><tr><td><em>uppercase</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, displays the button text in uppercase letters.</td></tr><tr><td><em>rounded</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, gives the button rounded corners.</td></tr><tr><td><em>textonly</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, renders the button as a text-only button with no background.</td></tr><tr><td><em>outline</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, displays the button with an outline.</td></tr><tr><td><em>variant</em></td><td>string (light, dark)</td><td>""</td><td>Sets the button's color scheme mode, either "light" or "dark," for visual theme consistency.</td></tr></tbody></table>`,
       task: `<p>Now that you understand the basics, it's time to practice by customizing the button in your AR scene. Follow the steps below and experiment with different settings!</p>
@@ -93,25 +93,25 @@ export const lessonsData: ILessonVariants[] = [
       </ul>`
       },
       contentOutput: `
-<a-ar-button
+<sds-button
       position="0 1.5 -3"
       content="Button"
       primary="#018A6C"
       textcolor="white"
       size="large"
-  ></a-ar-button>`,
+  ></sds-button>`,
       contentCode: [
         {
           lang: LanguageEnum.JS,
           content: `import "spatial-design-system/primitives/ar-button.js";
           
-<a-ar-button
+<sds-button
   position="0 1.5 -3"
   content="Button"
   primary="#018A6C"
   textcolor="white"
   size="large"
-></a-ar-button>`,
+></sds-button>`,
         },
       ],
       task: {
@@ -121,7 +121,7 @@ export const lessonsData: ILessonVariants[] = [
           lang: LanguageEnum.HTML,
           imports: `import "spatial-design-system/primitives/ar-button.js";`,
           content: `
-<a-ar-button
+<sds-button
   position="1 1.5 -3"
   content="Start Project"
   primary="#FF5733"
@@ -129,7 +129,7 @@ export const lessonsData: ILessonVariants[] = [
   size="large"
   outline="true"
   rounded="true"
-></a-ar-button>\
+></sds-button>\
 `,
         },
         test: `  
@@ -138,7 +138,7 @@ export const lessonsData: ILessonVariants[] = [
           throw new Error('Scene is not found');
         }
 
-        const button = sceneElement.querySelector('a-ar-button');
+        const button = sceneElement.querySelector('sds-button');
         if (!button) throw new Error('Button is not found');
         
         // const position = button.getAttribute('position');
@@ -166,19 +166,19 @@ export const lessonsData: ILessonVariants[] = [
     vanillaJSVariant: {
       content: {
         intro: `<p>
-        Welcome to this lesson on the <span>AR Button Component</span>! In this course, you will learn how to use and customize the <span>&lt;a-ar-button&gt;</span> component from the Spatial Design System. This button is designed for AR environments and provides a visually cohesive, interactive experience.
+        Welcome to this lesson on the <span>AR Button Component</span>! In this course, you will learn how to use and customize the <span>&lt;sds-button&gt;</span> component from the Spatial Design System. This button is designed for AR environments and provides a visually cohesive, interactive experience.
       </p>`,
       whatYouWillLearn: `
       <p>By the end of this lesson, you will:</p>
             <ul class="lesson-detail--list">
-              <li>Understand the purpose of the <span>&lt;a-ar-button&gt;</span> component,</li>
+              <li>Understand the purpose of the <span>&lt;sds-button&gt;</span> component,</li>
               <li>Learn how to customize the button’s size, color, text, and visibility.</li>
               <li>Explore different styles such as rounded, uppercase, outline, and text-only.</li>
               <li>Use the button to trigger interactions in an AR scene.</li>
             </ul>
       `,
       howDoesItWork: `
-      <p>The <span>&lt;a-ar-button&gt;</span> component acts as an interactive button that can be placed anywhere in a 3D or AR scene. It behaves similarly to standard HTML buttons but includes additional customization options to fit AR environments.</p>
+      <p>The <span>&lt;sds-button&gt;</span> component acts as an interactive button that can be placed anywhere in a 3D or AR scene. It behaves similarly to standard HTML buttons but includes additional customization options to fit AR environments.</p>
       `,
       props: `<table tabindex="0"><thead><tr><th>Property</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><em>visible</em></td><td>boolean</td><td>true</td><td>Controls the button's visibility. When <code>true</code>, the button is visible; when <code>false</code>, it is hidden.</td></tr><tr><td><em>size</em></td><td>enum (small, medium, large)</td><td>medium</td><td>Sets the button's size, adjusting padding, font size, and layout compactness accordingly.</td></tr><tr><td><em>position</em></td><td>number[]</td><td>0 0 0</td><td>Specifies the button's position.</td></tr><tr><td><em>primary</em></td><td>string (blue, #fff)</td><td>#00BA92</td><td>Defines the primary color of the button (affecting text, background, icon background).</td></tr><tr><td><em>text</em></td><td>string</td><td>""</td><td>Sets the button's label text, such as "Open dialog" or "Close".</td></tr><tr><td><em>textcolor</em></td><td>string</td><td>black</td><td>Specifies the color of the button's text.</td></tr><tr><td><em>uppercase</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, displays the button text in uppercase letters.</td></tr><tr><td><em>rounded</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, gives the button rounded corners.</td></tr><tr><td><em>textonly</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, renders the button as a text-only button with no background.</td></tr><tr><td><em>outline</em></td><td>boolean</td><td>false</td><td>When <code>true</code>, displays the button with an outline.</td></tr><tr><td><em>variant</em></td><td>string (light, dark)</td><td>""</td><td>Sets the button's color scheme mode, either "light" or "dark," for visual theme consistency.</td></tr></tbody></table>`,
       task: `<p>Now that you understand the basics, it's time to practice by customizing the button in your AR scene. Follow the steps below and experiment with different settings!</p>
@@ -204,13 +204,13 @@ export const lessonsData: ILessonVariants[] = [
       </ul>`
       },
       contentOutput: `
-      <a-ar-button
+      <sds-button
       position="0 1.5 -3"
       content="Button"
       primary="#018A6C"
       textcolor="white"
       size="large"
-  ></a-ar-button>`,
+  ></sds-button>`,
       contentCode: [
         {
           lang: LanguageEnum.JS,
@@ -218,13 +218,13 @@ export const lessonsData: ILessonVariants[] = [
         },
         {
           lang: LanguageEnum.HTML,
-          content: `<a-ar-button
+          content: `<sds-button
   position="0 1.5 -3"
   content="Button"
   primary="#018A6C"
   textcolor="white"
   size="large"
-></a-ar-button>`,
+></sds-button>`,
         },
       ],
       task: {
@@ -233,7 +233,7 @@ export const lessonsData: ILessonVariants[] = [
         hint: {
           lang: LanguageEnum.JS,
           imports: `import "spatial-design-system/primitives/ar-button.js";`,
-          content: `const button = \`<a-ar-button
+          content: `const button = \`<sds-button
   position="1 1.5 -3"
   content="Start Project"
   primary="#FF5733"
@@ -241,7 +241,7 @@ export const lessonsData: ILessonVariants[] = [
   size="large"
   outline="true"
   rounded="true"
-></a-ar-button>\`;
+></sds-button>\`;
                       
 scene.innerHTML = button;
 app.appendChild(scene);`,
@@ -252,7 +252,7 @@ app.appendChild(scene);`,
             throw new Error('Scene is not found');
           }
 
-          const button = sceneElement.querySelector('a-ar-button');
+          const button = sceneElement.querySelector('sds-button');
           if (!button) throw new Error('Button is not found');
           
           const position = button.getAttribute('position');
@@ -337,15 +337,15 @@ app.appendChild(scene);`,
         </ul>`
       },
       contentOutput: `
-      <a-ar-checkbox
+      <sds-checkbox
       position="-0.5 1.6 -3"
       size="extra-large"
-  ></a-ar-checkbox>
-  <a-ar-checkbox
+  ></sds-checkbox>
+  <sds-checkbox
       position="0.5 1.6 -3"
       value="true"
       size="extra-large"
-  ></a-ar-checkbox>`,
+  ></sds-checkbox>`,
       contentCode: [
         {
           lang: LanguageEnum.JS,
@@ -353,16 +353,16 @@ app.appendChild(scene);`,
         },
         {
           lang: LanguageEnum.HTML,
-          content: `<a-ar-checkbox
+          content: `<sds-checkbox
   position="-0.5 1.6 -3"
   size="extra-large"
-></a-ar-checkbox>
+></sds-checkbox>
 
-<a-ar-checkbox
+<sds-checkbox
   position="0.5 1.6 -3"
   value="true"
   size="extra-large"
-></a-ar-checkbox>`
+></sds-checkbox>`
         }
       ],
       task: {
@@ -371,13 +371,13 @@ app.appendChild(scene);`,
         hint: {
           lang: LanguageEnum.HTML,
           imports: `import "spatial-design-system/primitives/ar-checkbox.js";`,
-          content: `<a-ar-checkbox
+          content: `<sds-checkbox
   primary="#FF6347"
   position="0 2 -4"
   value="true"
   size="small"
   variant="dark"
-></a-ar-checkbox>
+></sds-checkbox>
 `,
         },
         test: `const sceneElement = document.querySelector('a-scene');
@@ -385,7 +385,7 @@ if (!sceneElement) {
   throw new Error('Scene is not found');
 }
 
-const checkbox = sceneElement.querySelector('a-ar-checkbox');
+const checkbox = sceneElement.querySelector('sds-checkbox');
 if (!checkbox) throw new Error('Checkbox is not found');
         
 // const position = checkbox.getAttribute('position');
@@ -463,30 +463,30 @@ if (checkboxVariant !== "dark") throw new Error('Variant is incorrect');
         </ul>`
       },
       contentOutput: `
-      <a-ar-checkbox
+      <sds-checkbox
       position="-0.5 1.6 -3"
       size="extra-large"
-  ></a-ar-checkbox>
-  <a-ar-checkbox
+  ></sds-checkbox>
+  <sds-checkbox
       position="0.5 1.6 -3"
       value="true"
       size="extra-large"
-  ></a-ar-checkbox>`,
+  ></sds-checkbox>`,
       contentCode: [
         {
           lang: LanguageEnum.JS,
           content: `import "spatial-design-system/primitives/ar-checkbox.js";
 
-<a-ar-checkbox
+<sds-checkbox
   position="-0.5 1.6 -3"
   size="extra-large"
-></a-ar-checkbox>
+></sds-checkbox>
         
-<a-ar-checkbox
+<sds-checkbox
   position="0.5 1.6 -3"
   value="true"
   size="extra-large"
-></a-ar-checkbox>
+></sds-checkbox>
           `,
         },
       ],
@@ -496,13 +496,13 @@ if (checkboxVariant !== "dark") throw new Error('Variant is incorrect');
         hint: {
           lang: LanguageEnum.JS,
           imports: `import "spatial-design-system/primitives/ar-checkbox.js";`,
-          content: `const checkbox = \`<a-ar-checkbox
+          content: `const checkbox = \`<sds-checkbox
   primary="#FF6347"
   position="0 2 -4"
   value="true"
   size="small"
   variant="dark"
-></a-ar-checkbox>\`
+></sds-checkbox>\`
           
 scene.innerHTML = checkbox
 app.appendChild(scene)
@@ -513,7 +513,7 @@ app.appendChild(scene)
           throw new Error('Scene is not found');
         }
         
-        const checkbox = sceneElement.querySelector('a-ar-checkbox');
+        const checkbox = sceneElement.querySelector('sds-checkbox');
         if (!checkbox) throw new Error('Checkbox is not found');
                 
         const position = checkbox.getAttribute('position');

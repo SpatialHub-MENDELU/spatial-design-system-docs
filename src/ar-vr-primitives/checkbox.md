@@ -28,9 +28,6 @@ Below is an example showcasing two checkbox components. The checkbox on the left
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-  <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-            cursor="rayOrigin: mouse; fuse: false;">
-  </a-entity>
   <sds-checkbox
       position="0 1.6 -3"
       size="extra-large"

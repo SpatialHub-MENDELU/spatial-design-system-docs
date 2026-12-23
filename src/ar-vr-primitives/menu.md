@@ -31,9 +31,6 @@ This example demonstrates a default menu using a `grid` layout with custom backg
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-menu
         position="0 1.6 -1"
         color="#ECECEC"
@@ -81,9 +78,6 @@ When the number of menu items exceeds six, the component automatically switches 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-menu
         position="0 1.6 -1"
         color="#ECECEC"
@@ -142,9 +136,6 @@ In `single` and `multiple` modes, a `select` event is emitted when an item gets 
 <ComponentExample :fixed="false">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-menu
         position="-0.6 1.6 -1"
         color="#ECECEC"
@@ -277,9 +268,6 @@ The first menu uses three columns (gridcolumns="3"), resulting in a horizontal l
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-menu
         position="-0.3 1.6 -1"
         color="#ECECEC"
@@ -358,7 +346,7 @@ import "spatial-design-system/primitives/ar-menu.js";
 | _itemsopacity_ | number                         | 1       | Controls the opacity of individual menu items. |
 | _menuopacity_ | number                         | 1       | Controls the transparency of the entire menu, including its background. |
 | _items_       | string (JSON)                  | ""      | Defines menu items. Each item can include icon, title, color, textColor and selectable (set `false` for action items that never stay selected, see [Action Items](#action-items-and-programmatic-selection)). Example: `[{ "icon": "home.svg", "title": "Home", "color": "red", "textColor": "white" }]`. |
-| _clickable_    | boolean                       | true    | Enables or disables interaction with menu items. |
+| _showselection_ | boolean                      | true    | Whether a clicked item is highlighted. |
 | _layout_      | enum (`circle`, `grid`)          | grid    | Determines how menu items are arranged (grid or circle). |
 | _gridcolumns_ | number                         | 2   | Specifies the number of columns in grid layout. |
 | _backbutton_  | boolean                        | false   | Displays a back button in the center of the menu (useful for navigation hierarchies). |

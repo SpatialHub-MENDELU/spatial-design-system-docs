@@ -30,9 +30,6 @@ The following example demonstrates a simple, _outlined_ chip with default label.
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-chip
       position="0 1.5 -3"
       size="medium"
@@ -70,9 +67,6 @@ This example demonstrates a chip with an icon. By default, if the _iconpos_ prop
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-chip
       position="0 1.5 -3"
       size="medium"

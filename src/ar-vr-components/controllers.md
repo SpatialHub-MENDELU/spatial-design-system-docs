@@ -4,14 +4,21 @@ title: controllers
 
 # {{ $frontmatter.title }}
 
-The `controllers` component provides a complete system for VR controller interaction in A-Frame scenes. It automatically creates and manages left and right hand controllers with raycasters, visual cursors, and event handling for all controller buttons.
+The `controllers` component adds the left and the right controller to the scene, each with a ray and a cursor at its end. The [interaction](/ar-vr-components/interaction) component then lets them hover, click and drag.
 
 ## Example
 
 Below is an example of adding controllers to a scene.
 
+```js
+import "spatial-design-system/components/interaction.js";
+import "spatial-design-system/components/controllers.js";
+import "spatial-design-system/components/clickable.js";
+import "spatial-design-system/components/hoverable.js";
+```
+
 ```html
-<a-scene>
+<a-scene interaction>
   <!-- Add them to a rig entity -->
   <a-entity id="rig" position="0 1.6 0" controllers="
     leftColor: #03FCC6;
@@ -23,7 +30,7 @@ Below is an example of adding controllers to a scene.
   </a-entity>
   
   <!-- Interactive objects will respond to controller events -->
-  <a-box position="0 1.5 -5" color="#03FCC6" vr-interactive></a-box>
+  <a-box position="0 1.5 -5" color="#03FCC6" clickable hoverable></a-box>
 </a-scene>
 ```
 
@@ -40,59 +47,20 @@ Below is an example of adding controllers to a scene.
 
 ## Controller Events
 
-The component forwards controller button events to intersected objects. Any object with class "interactive" or "clickable" can receive these events:
+Elements receive the [events of interaction](/ar-vr-components/interaction#events). They are the same as from the other devices, `detail.button` is the button.
 
-| Event          | Description                                 |
-|----------------|---------------------------------------------|
-| _triggerdown_  | Fired when trigger button is pressed        |
-| _triggerup_    | Fired when trigger button is released       |
-| _gripdown_     | Fired when grip button is pressed           |
-| _gripup_       | Fired when grip button is released          |
-| _abuttondown_  | Fired when A button is pressed (right hand) |
-| _abuttonup_    | Fired when A button is released             |
-| _bbuttondown_  | Fired when B button is pressed (right hand) |
-| _bbuttonup_    | Fired when B button is released             |
-| _xbuttondown_  | Fired when X button is pressed (left hand)  |
-| _xbuttonup_    | Fired when X button is released             |
-| _ybuttondown_  | Fired when Y button is pressed (left hand)  |
-| _ybuttonup_    | Fired when Y button is released             |
-| _menudown_     | Fired when menu button is pressed           |
-| _menuup_       | Fired when menu button is released          |
-| _trackpaddown_ | Fired when trackpad/thumbstick is pressed   |
-| _trackpadup_   | Fired when trackpad/thumbstick is released  |
+The controllers themselves send the events of A-Frame, wherever they point. Listen for them on the scene:
 
-## Usage Tips
+| Event                                | Sent when                                        |
+| ------------------------------------ | ------------------------------------------------ |
+| _triggerdown_, _triggerup_           | The trigger is pressed and released.             |
+| _gripdown_, _gripup_                 | The grip is pressed and released.                |
+| _abuttondown_, _abuttonup_           | A button (right controller)                      |
+| _bbuttondown_, _bbuttonup_           | B button (right controller)                      |
+| _xbuttondown_, _xbuttonup_           | X button (left controller)                       |
+| _ybuttondown_, _ybuttonup_           | Y button (left controller)                       |
+| _thumbstickdown_, _thumbstickup_     | The thumbstick is pressed and released.          |
 
-### Making Objects Interactive
-
-For advanced interactivity with visual feedback and custom event handling, consider using the [vr-interactive](/ar-vr-components/vr-interactive) component:
-
-```html
-<!-- Basic vr-interactive usage -->
-<a-entity 
-  geometry="primitive: box" 
-  material="color: blue"
-  vr-interactive
-></a-entity>
-
-<!-- Customized vr-interactive with specific button handling -->
-<a-entity
-  geometry="primitive: sphere"
-  material="color: green"
-  vr-interactive="
-    enabledButtons: trigger, grip;
-    highlightColor: #FFFF00;
-    scaleOnClick: 0.8;
-  "
-></a-entity>
-```
-
-For more basic event handling, you can use A-Frame's event system:
-```html
-<a-entity id="myObject" class="interactive" 
-          geometry="primitive: box" 
-          material="color: blue"
-          event-set__triggerdown="_event: triggerdown; material.color: yellow"
-          event-set__triggerup="_event: triggerup; material.color: blue">
-</a-entity>
+```js
+scene.addEventListener("abuttondown", () => toggleMenu());
 ```

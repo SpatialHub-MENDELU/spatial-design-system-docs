@@ -31,9 +31,6 @@ This example demonstrates the basic usage of the Avatar component, displaying a 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-avatar
         position="0 1.5 -1"
         size="medium"
@@ -70,9 +67,6 @@ This example shows the Avatar component displaying an image. Even though the _in
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-avatar
         position="0 1.5 -1"
         size="medium"
@@ -112,9 +106,6 @@ The first avatar uses only the tile property, producing a fully square appearanc
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-avatar
         position="0 1.7 -1"
         size="small"

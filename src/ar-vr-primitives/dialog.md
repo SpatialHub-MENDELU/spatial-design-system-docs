@@ -18,7 +18,6 @@ const setupDialog = (dialogId, buttonId) => {
   const onClosed = () => {
     setTimeout(() => {
       button.setAttribute("visible", "true");
-      button.classList.add("clickable");
     }, 100);
   };
 
@@ -27,7 +26,6 @@ const setupDialog = (dialogId, buttonId) => {
     if (dialog.components && dialog.components.dialog) {
       dialog.components.dialog.openDialog();
       button.setAttribute("visible", "false");
-      button.classList.remove("clickable");
     }
   });
 
@@ -85,7 +83,6 @@ function openDialog(dialog, button) {
     dialog.emit("open-dialog");
 
     button.setAttribute("visible", false);
-    button.classList.remove("clickable");
 
     // Attach event to re-enable button
     dialog.addEventListener("dialogClosed", () => {
@@ -97,7 +94,6 @@ function openDialog(dialog, button) {
 function enableButton(button) {
     setTimeout(() => {
     button.setAttribute("visible", true);
-    button.classList.add("clickable");
     }, 100);
 }
 ```
@@ -111,9 +107,6 @@ The first example demonstrates a standard dialog with a title, content, and the 
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-dialog
       id="dialogBasic"
       position="0 1.5 -3"
@@ -122,7 +115,6 @@ The first example demonstrates a standard dialog with a title, content, and the 
     ></sds-dialog>
     <sds-button
       id="btnBasic"
-      class="clickable"
       position="0 1.5 -3"
       content="Open Basic Dialog"
       rounded="true"
@@ -145,7 +137,6 @@ import "spatial-design-system/primitives/ar-button.js";
 ></sds-dialog>
 <sds-button
   id="openDialogButton"
-  class="clickable"
   position="0 1.5 -3"
   content="Open Basic Dialog"
   rounded="true"
@@ -177,9 +168,6 @@ This example demonstrates a dialog with customized buttons (save/cancel), a prep
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-dialog 
         id="dialogCustom"
         position="0 1.5 -3" 
@@ -193,7 +181,6 @@ This example demonstrates a dialog with customized buttons (save/cancel), a prep
     ></sds-dialog>
     <sds-button
         id="btnCustom"
-        class="clickable"
         position="0 1.5 -3"
         content="Open Custom Dialog"
         rounded="true"
@@ -222,7 +209,6 @@ import "spatial-design-system/primitives/ar-button.js";
 ></sds-dialog>
 <sds-button
     id="openDialogButton"
-    class="clickable"
     position="0 1.5 -3"
     content="Open Custom Dialog"
     rounded="true"

@@ -32,9 +32,6 @@ This setup is useful for basic binary choices such as theme switching or mode se
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-buttontoggle
         position="0 1.6 -1"
         buttons='[
@@ -80,9 +77,6 @@ Each button is defined with an icon reference, creating a compact and visually d
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-buttontoggle
         position="0 1.6 -1"
         buttons='[
@@ -132,9 +126,6 @@ Because `multiple` is set to false, only one button can be active at a time. Sel
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-buttontoggle
         position="0 1.6 -1"
         buttons='[

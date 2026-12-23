@@ -20,7 +20,7 @@ import "spatial-design-system/components/controllerTeleport.js";
   <!-- Simple environment with teleportable surface -->
   <a-sky color="#ECECEC"></a-sky>
   <a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" 
-           color="#7BC8A4" class="interactive"></a-plane>
+           color="#7BC8A4" class="teleportable"></a-plane>
   
   <!-- Camera rig with controllers and teleport -->
   <a-entity id="rig" position="0 1.6 0" controllers>
@@ -38,10 +38,11 @@ import "spatial-design-system/components/controllerTeleport.js";
 
 | Property           | Type    | Default       | Description                                                       |
 |--------------------|---------|---------------|-------------------------------------------------------------------|
+| _enabled_          | boolean | true          | Whether teleporting is on                                         |
 | _hand_             | string  | "right"       | Which controller to use for teleporting ("left" or "right")       |
 | _button_           | string  | "trigger"     | Controller button to activate teleport                            |
 | _cameraHeight_     | number  | 1             | Height offset applied after teleporting (in meters)               |
-| _interactionClass_ | string  | "interactive" | CSS class that defines teleportable surfaces                      |
+| _interactionClass_ | string  | "teleportable" | CSS class of the surfaces, or of a group with the surfaces     |
 
 ## Events
 
@@ -76,18 +77,22 @@ The following buttons can be configured for teleportation:
 
 ### Making Surfaces Teleportable
 
-For teleportation to work, surfaces must be detectable by the controller's raycaster. Make sure surfaces have the "interactive" class or [vr-interactive](/ar-vr-components/vr-interactive) component:
+Add the class `teleportable` to the floor and to everything where the user can stand:
 
 ```html
-<a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" class="interactive"></a-plane>
-```
-
-If you want to use a different class name for teleportable surfaces, you can specify it using the `interactionClass` property:
-
-```html
-<a-entity controller-teleport="hand: right; interactionClass: teleportable"></a-entity>
 <a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" class="teleportable"></a-plane>
 ```
+
+Another class can be set by the `interactionClass` property:
+
+```html
+<a-entity controller-teleport="interactionClass: landing"></a-entity>
+<a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" class="landing"></a-plane>
+```
+
+### Blocking the Ray
+
+A [clickable](/ar-vr-components/clickable) element in front of a surface is clicked and the user stays. To block the ray with something that only stands in the way, e.g. a wall, give it the class `clickable`.
 
 ### Listening for Teleport Events
 

@@ -31,9 +31,6 @@ The first example demonstrates the simplest setup of the carousel. The component
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-<a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-            cursor="rayOrigin: mouse; fuse: false;">
-</a-entity>
 <sds-carousel
     position="0 1.6 -1"
     images="/first-slide.jpg, /second-slide.jpg, /third-slide.jpg"
@@ -65,9 +62,6 @@ The second example demonstrates how to control the physical size of the carousel
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-                cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <a-assets>
         <img id="first" src="https://images.unsplash.com/photo-1772306105684-4ec41e099a47?w=600&auto=format&fit=crop&q=60">
         <img id="second" src="https://images.unsplash.com/photo-1771512200461-fcea2f15aa5c?w=600&auto=format&fit=crop&q=60">
@@ -116,9 +110,6 @@ This example shows how to replace the default arrow navigation with fully custom
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-                cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-carousel 
         position="0 1.6 -1" 
         width="1.5"

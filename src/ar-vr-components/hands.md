@@ -4,91 +4,51 @@ title: hands
 
 # {{ $frontmatter.title }}
 
-The `hands` component enables full hand tracking interaction in AR scenes using A-Frame and WebXR. It supports both left and right hands and allows detection of gestures, including pointing and pinch interactions, as well as triggering `click` events on interactive elements.
+The `hands` component adds tracked hands to the scene. The [interaction](/ar-vr-components/interaction) component then lets them hover, click, drag and stretch.
 
 ## Example
 
-Below is an example showing how to use the `hands` component in a scene.
-
 ```js
-import 'spatial-design-system/components/autoXr.js';
-import 'spatial-design-system/components/hands.js';
-import 'spatial-design-system/components/finger-touch.js';
-import 'spatial-design-system/primitives/ar-button.js';
+import "spatial-design-system/components/autoXr.js";
+import "spatial-design-system/components/interaction.js";
+import "spatial-design-system/components/ar/hands.js";
+import "spatial-design-system/primitives/ar-button.js";
 ```
 
 ```html
-<a-scene auto-xr>
-  <!-- This line enables hand tracking for both hands -->
-  <a-entity id="rig" hands> </a-entity>
+<a-scene auto-xr interaction>
+  <!-- The hands are added to the entity with the id "rig" -->
+  <a-entity id="rig" hands>
+    <a-camera></a-camera>
+  </a-entity>
 
-  <!-- This button shows how to add interactive component to the scene -->
-  <sds-button
-    finger-touch
-    position="0 1.5 -0.5"
-    content="Button"
-    primary="#018A6C"
-    textcolor="white"
-    size="large"
-  ></sds-button>
+  <!-- Can be pressed by a finger, or by a pinch at a distance -->
+  <sds-button position="0 1.5 -0.5" content="Button"></sds-button>
 </a-scene>
 ```
 
 ## Props
 
-| Property         | Type    | Default   | Description                                |
-| ---------------- | ------- | --------- | ------------------------------------------ |
-| `leftEnabled`    | boolean | true      | Whether to create and track the left hand  |
-| `rightEnabled`   | boolean | true      | Whether to create and track the right hand |
-| `leftHandColor`  | color   | `#edccb6` | Color for the left hand model              |
-| `rightHandColor` | color   | `#edccb6` | Color for the right hand model             |
+| Property         | Type    | Default | Description                                |
+| ---------------- | ------- | ------- | ------------------------------------------ |
+| _leftEnabled_    | boolean | true    | Whether to create and track the left hand  |
+| _rightEnabled_   | boolean | true    | Whether to create and track the right hand |
+| _leftHandColor_  | color   | #edccb6 | Color for the left hand model              |
+| _rightHandColor_ | color   | #edccb6 | Color for the right hand model             |
 
-## Events
+## Gestures
 
-The `hands` component emits the following custom events:
+| Gesture                                        | What it does                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Touching an element with a pointing finger     | Click                                                                                 |
+| Pinch at a distance                            | Click                                                                                 |
+| Pinch inside of an element                     | Drags it, if it is [draggable](/ar-vr-components/draggable)                           |
+| Pinch on a corner of an element                | Resizes it, if it is [stretchable](/ar-vr-components/stretchable)                     |
 
-#### Pinch gesture events (global)
+A finger is pointing when the index finger is stretched and the others are closed.
 
-These events are emitted to the whole scene, so it can be used to detect pinch gestures on all entities in the scene.
-
-| Event                | Parameters                                                                                  | Description                                       |
-| -------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `hand-pinch-started` | `{ hand, handId: "left" \| "right", pinchPointWorld: { x: number, y: number, z: number } }` | Emitted when a pinch gesture begins.              |
-| `hand-pinch-moved`   | `{ hand, handId: "left" \| "right", pinchPointWorld: { x: number, y: number, z: number } }` | Emitted continuously while a pinch gesture moves. |
-| `hand-pinch-ended`   | `{ hand, handId: "left" \| "right" }`                                                       | Emitted when a pinch gesture ends.                |
-
-#### Hover collision events (object-level)
-
-These events are emitted directly to the target element.
-
-| Event                | Parameters                                       | Description                                         |
-| -------------------- | ------------------------------------------------ | --------------------------------------------------- |
-| `hand-hover-started` | `{ hand: HTMLElement, side: "left" \| "right" }` | Emitted when a hand starts hovering over an object. |
-| `hand-hover-ended`   | `{ hand: HTMLElement, side: "left" \| "right" }` | Emitted when a hand stops hovering over an object.  |
-
-## Usage Tips
-
-#### Using the component on mobile devices
-
-Mobile WebXR currently does **not** support `hand-tracking`. So you are not able to detect hand gestures on mobile devices.
-
-However, you can still interact with UI elements by using the standard A-Frame cursor:
-
-```html
-<a-camera>
-  <a-cursor></a-cursor>
-</a-camera>
-```
-
-When using a cursor:
-
-- The cursor behaves like a virtual pointer in the center of the screen.
-- Interactive components such as `ar-button`, `vr-interactive`, or entities with `interactable` will respond to cursor events.
-- Interactions are triggered by tapping the screen.
+For pinches that are not related to any element, listen for the A-Frame events `pinchstarted`, `pinchmoved` and `pinchended` on the scene.
 
 ## Limitations
 
-- Objects must use components that supports hands gestures (e.g., `finger-touch`, `hands-hoverable`, `grabbable`, `stretchable`).
-- This component relies on the `hand-tracking-controls` and `hand-tracking-grab-controls` provided by A-Frame.
-- To use this component, your XR device must support `hand-tracking` (e.g., Meta Quest). It is not supported in mobile browsers.
-- Objects must have proper bounding boxes for collision detection to work reliably.
+The device must support hand tracking, e.g. Meta Quest. Browsers on phones do not, there the touchscreen works instead.

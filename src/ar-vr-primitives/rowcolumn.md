@@ -31,9 +31,6 @@ Below is an example of using row layout, `sds-row`. The column layout differs in
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-row width="3" position="0 1.5 -3">
         <a-box color="#018A6C"></a-box>
         <a-box color="#00C170"></a-box>

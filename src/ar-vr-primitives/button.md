@@ -28,9 +28,6 @@ Below is an example of the button component.
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-              cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-button
         position="0 1.6 -1"
         content="Button"

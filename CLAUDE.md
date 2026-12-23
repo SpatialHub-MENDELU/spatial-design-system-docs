@@ -48,6 +48,7 @@ Follow the existing pages (see `README.md` for the full pattern):
    Fenced code blocks nested in HTML tags must be separated by blank lines.
 3. End with a `## Props` table: `| Property | Type | Default | Description |`, property names in
    `_italics_`, enums written as `` enum(`a`, `b`) ``.
+   The scene of `<ComponentExample>` has the `interaction` component, so do not add a cursor or a raycaster.
 4. New pages must be added to the sidebar in `.vitepress/config.mts`.
 
 Keep prop names, defaults and behaviour consistent with the library source; check the component's

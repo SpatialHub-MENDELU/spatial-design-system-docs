@@ -12,7 +12,7 @@
     "vite": "^7.0.0"
   },
   "dependencies": {
-    "spatial-design-system": "^1.11.3"
+    "spatial-design-system": "^2.0.0"
   },
   "overrides": {
     "debug": "@spatialhub/three-bmfont-text",

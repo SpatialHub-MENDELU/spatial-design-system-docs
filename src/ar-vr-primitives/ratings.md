@@ -31,9 +31,6 @@ The first example demonstrates a basic interactive ratings component with the de
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-<a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-            cursor="rayOrigin: mouse; fuse: false;">
-</a-entity>
 <sds-ratings 
     position="0 1.6 -1"
     color="#ECECEC"
@@ -101,9 +98,6 @@ This example demonstrates customization of the ratings component, including adju
 <ComponentExample :fixed="true">
 
 <template #output v-if="renderScene">
-    <a-entity id="mouseRaycaster" raycaster="objects: .clickable"
-                cursor="rayOrigin: mouse; fuse: false;">
-    </a-entity>
     <sds-ratings 
         position="0 1.6 -1" 
         activecolor="#FFD700" 
