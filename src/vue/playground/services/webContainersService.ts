@@ -381,6 +381,7 @@ export class WebContainerService {
     }
 
     const devProcess = await container.spawn('npm', ['run', 'dev']);
+    devProcess.exit.catch(ignoreStopped);
     devProcess.output.pipeTo(
       new WritableStream({
         write(chunk: string) {
