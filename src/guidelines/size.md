@@ -84,7 +84,7 @@ For texts on 2D panels, follow the guidelines of your platform, e.g. [Meta Horiz
 
 | Element                           | Distance    | Behavior |
 | --------------------------------- | ----------- | -------- |
-| Keyboard                          | 0.3 m       | In front of the user, see [textbox](/ar-vr-primitives/textbox#keyboard) |
+| Keyboard                          | 0.3 m, 0.6 m with controllers | In front of the user, see [textbox](/ar-vr-primitives/textbox#keyboard) |
 | Windows and menus used by a finger | 0.5 m      | [billboard](/ar-vr-components/billboard) |
 | Elements used by a ray or a pinch | 1–3 m       | [billboard](/ar-vr-components/billboard) and [auto-scale](/ar-vr-components/auto-scale) |
 | Urgent messages, e.g. a call      | 0.5–1 m     | [follow-camera](/ar-vr-components/follow-camera), see [Follow](/guidelines/follow) |

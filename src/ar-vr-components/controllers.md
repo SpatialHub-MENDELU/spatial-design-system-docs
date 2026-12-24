@@ -20,7 +20,7 @@ import "spatial-design-system/components/hoverable.js";
 ```html
 <a-scene interaction>
   <!-- Add them to a rig entity -->
-  <a-entity id="rig" position="0 1.6 0" controllers="
+  <a-entity id="rig" controllers="
     leftColor: #03FCC6;
     rightColor: #018A6C;
     cursorSize: 0.01;

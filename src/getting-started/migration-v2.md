@@ -111,6 +111,8 @@ The events `stretch-started`, `stretch-moved` and `stretch-ended` stay, but thei
 - Elements react to controllers and fingers **without any component**, if they are UI elements. Use `clickable="enabled: false"` where you do not want it.
 - `stretchable` no longer adds `obb-collider`. Add it yourself if you listen to `obbcollisionstarted`.
 - [attach-to](/ar-vr-components/attach-to) hides the element when nothing is tracked.
+- The ray of a controller points where the device points, as in its own menus. Before, it pointed higher.
+- `controller-teleport` has `cameraHeight` 0 by default, so the user keeps their height. Before, it was 1.
 - `super-hands` cannot be used together with our library.
 - [flexbox](/ar-vr-components/flexbox) uses the real size of our components, texts and models. If you compensated for wrong sizes by margins or gaps, remove it.
 

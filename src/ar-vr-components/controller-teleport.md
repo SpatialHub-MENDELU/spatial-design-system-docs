@@ -23,12 +23,11 @@ import "spatial-design-system/components/controllerTeleport.js";
            color="#7BC8A4" class="teleportable"></a-plane>
   
   <!-- Camera rig with controllers and teleport -->
-  <a-entity id="rig" position="0 1.6 0" controllers>
+  <a-entity id="rig" controllers>
     <a-camera></a-camera>
     <a-entity controller-teleport="
       hand: right;
       button: trigger;
-      cameraHeight: 1.6;
     "></a-entity>
   </a-entity>
 </a-scene>
@@ -41,7 +40,7 @@ import "spatial-design-system/components/controllerTeleport.js";
 | _enabled_          | boolean | true          | Whether teleporting is on                                         |
 | _hand_             | string  | "right"       | Which controller to use for teleporting ("left" or "right")       |
 | _button_           | string  | "trigger"     | Controller button to activate teleport                            |
-| _cameraHeight_     | number  | 1             | Height offset applied after teleporting (in meters)               |
+| _cameraHeight_     | number  | 0             | Added to the height of the surface after teleporting (in meters). Keep `0`, the headset already knows the height of the user. Set it only if the scene uses `xr="requestReferenceSpace: local"` |
 | _interactionClass_ | string  | "teleportable" | CSS class of the surfaces, or of a group with the surfaces     |
 
 ## Events
@@ -109,7 +108,7 @@ document.querySelector('[controller-teleport]').addEventListener('teleported', (
 For maximum accessibility, combine teleportation with smooth locomotion using the [controller-movement](/ar-vr-components/controller-movement) component:
 
 ```html
-<a-entity id="rig" position="0 1.6 0" controllers>
+<a-entity id="rig" controllers>
   <a-camera></a-camera>
   <!-- Smooth movement with left hand -->
   <a-entity controller-movement="mainHand: left"></a-entity>

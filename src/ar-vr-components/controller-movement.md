@@ -22,7 +22,7 @@ import "spatial-design-system/components/controllerMovement.js";
   <a-plane position="0 0 0" rotation="-90 0 0" width="20" height="20" color="#7BC8A4"></a-plane>
   
   <!-- Camera rig with controllers and movement -->
-  <a-entity id="rig" position="0 1.6 0" controllers>
+  <a-entity id="rig" controllers>
     <a-camera></a-camera>
     <a-entity controller-movement="
       mainHand: left;
@@ -107,7 +107,7 @@ The thumbstick of the off hand then rotates and flies. Only the stronger directi
 ## Combining with Other Movement Options
 For maximum accessibility, combine smooth locomotion with teleportation using the controller-teleport component:
 ```html
-<a-entity id="rig" position="0 1.6 0" controllers>
+<a-entity id="rig" controllers>
   <a-camera></a-camera>
   <!-- Smooth movement with left hand -->
   <a-entity controller-movement="mainHand: left"></a-entity>

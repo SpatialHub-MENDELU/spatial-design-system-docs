@@ -70,7 +70,7 @@ import 'spatial-design-system/primitives/ar-textbox.js';
 | _width_             | number                                   | `0`       | Width in metres. If `0`, it is given by the `size`. A longer text is scrolled.                      |
 | _font_              | string                                   | `""`      | URL of a font (ttf, otf or woff), for example to support other alphabets.                           |
 | _keyboardplacement_ | enum (user, textbox)                     | `user`    | `user` shows the keyboard in front of the user, `textbox` shows it below the textbox.               |
-| _keyboarddistance_  | number                                   | `0.3`     | Distance of the keyboard from the user in metres, for `keyboardplacement="user"`.                   |
+| _keyboarddistance_  | number                                   | `0`       | Distance of the keyboard from the user in metres, for `keyboardplacement="user"`. If `0`, it is 0.3 m, and 0.6 m with controllers, because they could not point at a closer one. |
 | _usesystemkeyboard_ | boolean                                  | `false`   | Uses the keyboard of the headset, if it is supported.                                               |
 
 ## Keyboard
