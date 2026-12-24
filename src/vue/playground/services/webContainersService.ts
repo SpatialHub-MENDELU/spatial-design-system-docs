@@ -363,6 +363,8 @@ export class WebContainerService {
       await container.fs.writeFile(path, content);
     }
 
+    // The output ends with an error when the project is stopped, e.g. to open another one
+    const ignoreStopped = () => {};
     const installProcess = await container.spawn('npm', ['install']);
     let installOutput = '';
     installProcess.output.pipeTo(
@@ -371,7 +373,7 @@ export class WebContainerService {
           installOutput += chunk;
         },
       })
-    );
+    ).catch(ignoreStopped);
     const installExitCode = await installProcess.exit;
     if (installExitCode !== 0) {
       console.error(installOutput);
@@ -385,7 +387,7 @@ export class WebContainerService {
           console.log(chunk);
         },
       })
-    );
+    ).catch(ignoreStopped);
   }
 
   async checkTask(projectType: ProjectType, code: string) {

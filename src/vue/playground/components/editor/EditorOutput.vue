@@ -103,7 +103,7 @@ const reloadPreview = () => {
           'w-full h-full': !iframeLoading,
           'w-0 h-0': iframeLoading
         }"
-        allow="fullscreen"
+        allow="fullscreen; xr-spatial-tracking"
         sandbox="allow-scripts allow-same-origin allow-forms"
       ></iframe>
 
