@@ -3,7 +3,6 @@ import { ProjectType } from '../types/projectType';
 import { FolderItem } from '../types/fileItem';
 import { Layout } from '../types/layout';
 import { FileType } from '../types/fileType';
-import { readFile } from 'fs';
 
 export interface State {
   projectType: ProjectType | null

@@ -127,7 +127,7 @@ export interface IPropsContextMenu {
 
 export interface IPropsCreateProjectDialog {
   closeDialog: () => void;
-  createProject: (projectType: ProjectType) => void;
+  createProject: (projectType: ProjectType, name: string) => void;
   visible: boolean;
 }
 

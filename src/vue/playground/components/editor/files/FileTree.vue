@@ -13,7 +13,7 @@ import { WebContainerService } from '../../../services/webContainersService';
 import MoveFileDialog from '../../dialogs/MoveFileDialog.vue';
 import { TreeNode } from 'primevue/treenode';
 import ConfirmDialog from 'primevue/confirmdialog';
-import CreateProjectDialog from '../../shared/CreateProjectDialog.vue';
+import { ProjectService } from '../../../services/projectService';
 import CustomCofirmDialog from '../../dialogs/CustomCofirmDialog.vue';
 import { FolderItem } from '../../../types/fileItem';
 
@@ -22,7 +22,8 @@ const props = defineProps<IPropsFileTree>();
 const webContainersService = inject<WebContainerService>(
   'webContainersService'
 );
-const fileTreeService = new FileTreeService(webContainersService);
+const projectService = inject<ProjectService>('projectService');
+const fileTreeService = new FileTreeService(webContainersService, projectService);
 const foldersAreLoading = computed(
   () => playgroundStore.getters.foldersAreLoading
 );
@@ -100,12 +101,13 @@ const updateMovingLoading = async () => {
       :class="{ 'border-b-0': !fileTreeService.state.isVisible }"
     >
       <span
-        class="font-bold 2xl:text-[16px] lg:text-[15px] text-[14px] leading-0"
+        :title="projectService?.state.current?.name"
+        class="font-bold truncate max-w-[9rem] 2xl:text-[16px] lg:text-[15px] text-[14px] leading-0"
         :class="{
           ' w-0 overflow-hidden opacity-hidden ':
             fileTreeService.state.isHidden,
         }"
-        >Files</span
+        >{{ projectService?.state.current?.name ?? 'Files' }}</span
       >
       <div
         class="flex gap-2 overflow-hidden filetree__buttons h-full"
@@ -119,7 +121,7 @@ const updateMovingLoading = async () => {
           @click="fileTreeService.downloadFileSystem"
           icon="pi pi-download"
           class="w-4"
-          v-tooltip.left="'Download file system'"
+          v-tooltip.left="'Download the project'"
         />
 
         <Button @click="showNewFileMenu" icon="pi pi-plus" class="w-4"
@@ -200,19 +202,6 @@ const updateMovingLoading = async () => {
       :selected-item="fileTreeService.state.itemToMove"
       @updated-item="updateItems"
       :updateLoading="updateMovingLoading"
-    />
-
-    <CustomCofirmDialog
-      message="Are you sure you want to create a new project? This will discard all your current changes."
-      :show-dialog="fileTreeService.state.showCreateProjectDialogConfirm"
-      :accept="fileTreeService.createProjectConfirmAccept"
-      :reject="fileTreeService.closeNewProjectConfirmDialog"
-    />
-
-    <CreateProjectDialog
-      :visible="fileTreeService.state.showCreateProjectDialog"
-      :close-dialog="fileTreeService.closeDialog"
-      :create-project="(projectType) => fileTreeService.createNewProject(projectType, props.loading, playgroundStore)"
     />
 
     <CustomCofirmDialog

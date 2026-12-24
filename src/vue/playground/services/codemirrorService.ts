@@ -84,7 +84,7 @@ export class CodeMirrorService {
   
     playgroundStore.commit('updateCurrentFileContent', newCode);
   
-    this._webContainersService?.writeFile(path, newCode, !isDetail)
+    this._webContainersService?.writeFile(path, newCode)
       .catch(error => {
         console.error('Error during writeFile execution:', error.message);
       })

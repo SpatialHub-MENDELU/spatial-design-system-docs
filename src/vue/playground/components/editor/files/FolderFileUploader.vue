@@ -37,7 +37,7 @@ watch(
   >
     <FileUploader
       :multiple="true"
-      :accept="'.html, .css, .js, .ts, .jsx, .tsx'"
+      :accept="'.html, .css, .js, .ts, .jsx, .tsx, .vue, .json, .md, .txt, .glb, .gltf, .bin, .obj, .mtl, .fbx, .png, .jpg, .jpeg, .webp, .svg, .mp3, .ogg, .wav, .mp4, .woff, .ttf'"
       :folderUploader="folderFileUplaoderState.isFolder"
       @new-item="handleNewItem"
       :parent-node="props.parentNode"

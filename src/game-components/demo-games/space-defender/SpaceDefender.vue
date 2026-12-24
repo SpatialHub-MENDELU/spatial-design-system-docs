@@ -114,6 +114,7 @@ onMounted(() => {
 
 onMounted(async () => {
   try {
+    await import('spatial-design-system/components/game/setup.js');
     await import('spatial-design-system/components/game/fly');
     await import('spatial-design-system/components/game/gameview');
     await import('spatial-design-system/components/game/npcWalk');

@@ -100,6 +100,7 @@ const handleFullScreenChange = () => {
 
 onMounted(async () => {
   isMounted.value = true;
+  await import('spatial-design-system/components/game/setup.js');
   await import('spatial-design-system/components/game/walk');
   await import('spatial-design-system/components/game/gameview');
   await import('spatial-design-system/components/game/npcWalk');

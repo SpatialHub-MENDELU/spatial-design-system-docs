@@ -112,3 +112,25 @@ The events `stretch-started`, `stretch-moved` and `stretch-ended` stay, but thei
 - `stretchable` no longer adds `obb-collider`. Add it yourself if you listen to `obbcollisionstarted`.
 - [attach-to](/ar-vr-components/attach-to) hides the element when nothing is tracked.
 - `super-hands` cannot be used together with our library.
+- [flexbox](/ar-vr-components/flexbox) uses the real size of our components, texts and models. If you compensated for wrong sizes by margins or gaps, remove it.
+
+### Textbox
+
+- The keyboard is in front of the user. Use `keyboardplacement="textbox"` to have it below the textbox as before.
+- `primary` is the color of the border and the cursor only. Use `variant` for the background and `textcolor` for the text.
+- `isactivated="true"` works also when the textbox is created, so the keyboard is shown immediately.
+- `is-textbox-activated` is sent also when the textbox is deactivated, check `detail.isActivated`.
+
+### Game components
+
+- A-Frame, ammo.js, aframe-extras and aframe-physics-system are not loaded by `<script>` tags from a CDN. Remove the tags, install `@c-frame/aframe-physics-system` and import `components/game/setup.js` before other game components, see [Setup](/game-components/setup#add-it-to-your-project).
+- `game-view="type: fixed"` places the camera exactly to `position`. Before, `height` (5) and `distance` (5) were added to it.
+- `walk` with `targetWalk` reacts only to clicks into the scene, and not to clicks on the sky.
+- `walk-sprint-stop` is sent only once after a sprint, not after each released key.
+- Zoom of `game-view` works only with the cursor over the scene.
+
+## New in 2.0
+
+- [controller-movement](/ar-vr-components/controller-movement#flying) can fly up and down with `fly: true`.
+- [jump](/game-components/jump) lets game characters jump.
+- [Autocompletion](/getting-started/installation#autocompletion-in-your-editor) of our elements in editors.

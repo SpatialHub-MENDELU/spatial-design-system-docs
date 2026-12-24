@@ -11,6 +11,7 @@ import {
 } from '../utils/FileExtensionsAndIcons';
 import { IPropsNewItemDialog } from '../types/props';
 import { handlePath } from '../utils/Path';
+import { isIgnored } from '../utils/ProjectImport';
 import { ToastServiceMethods } from 'primevue';
 import { ProjectType } from '../types/projectType';
 
@@ -117,49 +118,23 @@ export class FileSystemService {
     }
   }
 
+  // Writes a file, or a folder with everything in it. Files can be also binary.
   public async uploadItem(f: FolderItem, parentFolder?: FolderItem, toast?: ToastServiceMethods) {
-    if (f.type === FileType.FOLDER) {
-      const result = await this.createNewItem(
-        f.name,
-        f.type,
-        parentFolder,
-        '',
-        [],
-        toast
+    const folder = parentFolder?.path ? handlePath(parentFolder.path) : '';
+    const structure = await this.webContainersService.fetchFolderStructureInTreeNode('/');
+    if (checkDuplicity(structure, { ...f, path: `${folder}/${f.name}` } as FolderItem)) {
+      toast?.add({ severity: 'error', summary: 'Error', detail: `${f.name} already exists`, life: 3000 });
+      return;
+    }
+
+    const files = (f.type === FileType.FOLDER ? f.children ?? [] : [f]) as unknown as File[];
+    for (const file of files) {
+      const path = file.webkitRelativePath || file.name;
+      if (isIgnored(path)) continue;
+      await this.webContainersService.writeFile(
+        `${folder}/${path}`,
+        new Uint8Array(await file.arrayBuffer())
       );
-
-      if (f.children) {
-        for (const child of f.children) {
-          await this.uploadItem(child, result.item, toast);
-        }
-      }
-
-      return result;
-    } else {
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const fileContent = reader.result as string | ArrayBuffer;
-        const content =
-          typeof fileContent === 'string'
-            ? fileContent
-            : btoa(fileContent as unknown as string);
-
-        const result = await this.createNewItem(
-          f.name,
-          f.type,
-          parentFolder,
-          content,
-          [],
-          toast
-        );
-        return result;
-      };
-
-      if (f.type.startsWith('text/')) {
-        reader.readAsText(f as File);
-      } else {
-        reader.readAsArrayBuffer(f as File);
-      }
     }
   }
 

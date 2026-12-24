@@ -9,7 +9,7 @@ positioned on a fixed position or adapt their position and scale based on the us
 from the UI element.
 
 Use the following guidelines to choose the right behavior for your app. If you are not sure, go for
-the [adaptive behavior](#adaptive-size-and-rotation).
+the [adaptive behavior](#adaptive).
 
 ![behavior](../assets/guidelines/behavior.svg)
 

@@ -49,7 +49,7 @@ const menu = `
         items="${stringifyForHTML(items)}"
         variant="filled"
         layout="circle"
-        fit-info-fov
+        fit-into-fov
         follow-camera="angle: 20"
         billboard
 ></sds-menu>
@@ -94,7 +94,7 @@ const items = [
       :items="stringifyForHTML(items)"
       variant="filled"
       layout="circle"
-      fit-info-fov
+      fit-into-fov
       follow-camera="angle: 20"
       billboard
     ></sds-menu>
@@ -149,7 +149,7 @@ const menu = `
         items="${stringifyForHTML(items)}"
         variant="filled"
         layout="circle"
-        fit-info-fov
+        fit-into-fov
         follow-camera="angle: 20"
         billboard
 ></sds-menu>

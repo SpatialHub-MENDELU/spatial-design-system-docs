@@ -18,8 +18,8 @@ export const sidebarData: SidebarLink[] = [
         icon: "box",
     },
     {
-        text: "New project",
+        text: "Projects",
         route: ROUTES.ACCOUNT,
-        icon: "plus-circle",
+        icon: "th-large",
     },
 ];

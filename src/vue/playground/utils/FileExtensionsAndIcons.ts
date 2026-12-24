@@ -53,3 +53,11 @@ export const getFileWithoutExtension = (file: FolderItem): string => {
   if (file.type === FileType.FOLDER) return file.name;
   return file.name.slice(0, file.name.lastIndexOf('.'));
 };
+
+const BINARY_EXTENSIONS = [
+  'glb', 'bin', 'fbx', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'ico', 'mp3', 'ogg', 'wav', 'mp4', 'webm', 'woff', 'woff2',
+  'ttf', 'otf', 'zip', 'wasm', 'pdf',
+];
+
+export const isBinaryFile = (fileName: string) =>
+  BINARY_EXTENSIONS.includes(fileName.slice(fileName.lastIndexOf('.') + 1).toLowerCase());

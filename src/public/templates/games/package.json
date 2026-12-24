@@ -12,6 +12,8 @@
     "vite": "^7.0.0"
   },
   "dependencies": {
+    "@c-frame/aframe-physics-system": "^4.2.4",
+    "aframe": "~1.7.1",
     "spatial-design-system": "^2.0.0"
   },
   "overrides": {

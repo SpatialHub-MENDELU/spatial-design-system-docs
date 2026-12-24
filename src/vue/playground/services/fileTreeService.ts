@@ -2,15 +2,15 @@ import { MenuItem } from "primevue/menuitem";
 import { initFileTreeState } from "../states/FileTreeState";
 import { IStateFileTree } from "../types/states";
 import { FileType } from "../types/fileType";
-import { nextTick, ref } from "vue";
+import { ref } from "vue";
 import { TreeNode } from "primevue/treenode";
 import { WebContainerService } from "./webContainersService";
 import { FolderItem } from "../types/fileItem";
 import { useToast } from "primevue/usetoast";
 import { useStore } from "vuex";
-import { ProjectType } from "../types/projectType";
-import { ILoading } from "../types/loading";
 import { ContextMenu } from "primevue";
+import { ProjectService } from "./projectService";
+import { isBinaryFile } from "../utils/FileExtensionsAndIcons";
 
 export class FileTreeService {
 
@@ -25,7 +25,10 @@ export class FileTreeService {
 
   private _webContainersService: WebContainerService | null = null
 
-  constructor(webcontainersService: WebContainerService | undefined) {
+  constructor(
+    webcontainersService: WebContainerService | undefined,
+    private _projectService: ProjectService | undefined
+  ) {
     if (webcontainersService) this._webContainersService = webcontainersService
   }
 
@@ -73,27 +76,21 @@ export class FileTreeService {
 
   downloadFileSystem = async () => {
     this._toast.add({ severity: 'info', summary: 'Downloading', detail: 'Files are being prepared for download', life: 3000 });
-    await this._webContainersService?.installAllFiles();
+    await this._webContainersService?.downloadProject(this._projectService?.state.current?.name);
   };
 
   closeDialog = () => {
     this._state.showAddRenameDialog = false;
     this._state.showUploadDialog = false;
     this._state.showMoveItemDialog = false;
-    this._state.showCreateProjectDialog = false;
   };
-
-  createProjectConfirmAccept = () => {
-    this._state.showCreateProjectDialog = true
-    this.closeNewProjectConfirmDialog();
-  }
-  
-  closeNewProjectConfirmDialog = () => {
-    this._state.showCreateProjectDialogConfirm = false
-  }
 
   async openFile(node: TreeNode, playgroundStore) {
     if (node.type === FileType.FOLDER) return;
+    if (isBinaryFile(node.data.name)) {
+      this._toast.add({ severity: 'info', summary: node.data.name, detail: 'This file cannot be edited here', life: 3000 });
+      return;
+    }
   
     playgroundStore.commit('addFile', {
       file: node.parent,
@@ -110,21 +107,6 @@ export class FileTreeService {
     }
   };
   
-  createNewProject = async (project: ProjectType, loading: ILoading, playgroundStore) => {
-    playgroundStore.commit('updateProjectType', null);
-    await nextTick(); 
-  
-    loading.installing = true;
-    
-    playgroundStore.commit('updateProjectType', project);
-    playgroundStore.commit('setOpenedFiles', []);
-    playgroundStore.commit('updateCurrentFileContent', null);
-    playgroundStore.commit('updateFoldersLoading', true);
-    playgroundStore.commit('updateCurrentFilePath', '');
-    this._state.projectType = project
-    this.closeDialog();
-  };
-
   private _getContextMenuItems(node: TreeNode, playgroundStore): MenuItem[] {
     const contextMenuItems: MenuItem[] = [
       {
@@ -303,11 +285,9 @@ export class FileTreeService {
         },
       },
       {
-        label: 'New project',
-        icon: 'pi pi-plus-circle',
-        command: () => {
-          this._state.showCreateProjectDialogConfirm = true;
-        }
+        label: 'All projects',
+        icon: 'pi pi-th-large',
+        command: () => this._projectService?.close(),
       }
     ];
   }

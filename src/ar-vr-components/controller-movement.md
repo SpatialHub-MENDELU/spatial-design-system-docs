@@ -46,6 +46,8 @@ import "spatial-design-system/components/controllerMovement.js";
 | _mode_         | string  | "controller" | Movement direction mode ("head" or "controller")            |
 | _smoothing_    | number  | 0.1          | Movement smoothing factor (0-1, higher = more smoothing)    |
 | _deadzone_     | number  | 0.2          | Thumbstick deadzone (0-1, ignores small stick movements)    |
+| _fly_          | boolean | false        | If `true`, the off hand thumbstick also moves the user up and down |
+| _flySpeed_     | number  | 0            | Speed of flying up and down in meters per second. If `0`, `speed` is used |
 
 ## Events
 
@@ -89,6 +91,18 @@ el.addEventListener("controllers-ready", (event) => {
 | Main Hand         | Right     | Strafe right         |
 | Off Hand          | Left      | Rotate left          |
 | Off Hand          | Right     | Rotate right         |
+| Off Hand          | Up        | Fly up, with `fly: true`   |
+| Off Hand          | Down      | Fly down, with `fly: true` |
+
+## Flying
+
+Turn on `fly` to let the user move up and down, for example to look at a model of a building from above:
+
+```html
+<a-entity controller-movement="fly: true; flySpeed: 1"></a-entity>
+```
+
+The thumbstick of the off hand then rotates and flies. Only the stronger direction is used, so the user does not rotate by accident while flying. The user stays in the same height after the thumbstick is released. There is no floor, so the user can fly also below the ground.
 
 ## Combining with Other Movement Options
 For maximum accessibility, combine smooth locomotion with teleportation using the controller-teleport component:

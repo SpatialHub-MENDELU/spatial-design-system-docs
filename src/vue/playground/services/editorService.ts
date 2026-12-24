@@ -1,36 +1,20 @@
 import { inject } from "vue";
 import { initEditorState } from "../states/EditorState";
-import { WebContainerService } from "./webContainersService";
-import { ProjectType } from "../types/projectType";
 import { ILoading } from "../types/loading";
 import { IStatePlaygroundEditor } from "../types/states";
+import { ProjectService } from "./projectService";
 
 export class EditorService {
 
   private _state = initEditorState
-  private _webContainersService = inject<WebContainerService>(
-    'webContainersService'
-  );
+  private _projectService = inject<ProjectService>('projectService');
 
-  async loadEditor(projectType: ProjectType, loading: ILoading) {
-    try {
-      if (!projectType) {
-        throw new Error("No project type selected.");
-      }
-      
-      try {
-        await this._webContainersService?.ensureInitialized();
-        await this._webContainersService?.createProject(projectType);
-      } catch (innerError) {
-        throw innerError;
-      }
-
-      loading.installing = false;
-    } catch (error) {
-      loading.installing = false;
-      loading.running = false;
-      throw error
-    }
+  async loadEditor(loading: ILoading) {
+    loading.installing = true;
+    // Another project can be already loading, do not touch its state
+    if (!(await this._projectService?.run())) return;
+    loading.installing = false;
+    loading.running = false;
   }
 
   get state(): IStatePlaygroundEditor {

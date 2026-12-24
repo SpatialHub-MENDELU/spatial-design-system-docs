@@ -1,17 +1,15 @@
-// Game components self-register on the global AFRAME instance, so a
-// side-effect import is enough. A-Frame, ammo.js and the physics system are
-// loaded as UMD globals from index.html (see the <script> tags there).
+// A-Frame, physics and animations. It must be the first import.
+import "spatial-design-system/components/game/setup.js";
 import "spatial-design-system/components/game/walk.js";
-import "spatial-design-system/components/game/fly.js";
-import "spatial-design-system/components/game/npcWalk.js";
+import "spatial-design-system/components/game/jump.js";
 import "spatial-design-system/components/game/gameview.js";
 
 const app = document.getElementById("app");
 
 // INSTRUCTIONS:
-// Click into the preview and use WASD to move your character (the red cube).
+// Click into the preview, use WASD to move your character (the red cube) and space to jump.
 app.innerHTML = `
-  <a-scene physics="driver: ammo; debug: true;">
+  <a-scene physics="driver: ammo;">
     <!-- Ground -->
     <a-box
       width="20" height="0.2" depth="20" position="0 0 0"
@@ -22,6 +20,7 @@ app.innerHTML = `
     <!-- Player -->
     <a-entity
       walk
+      jump
       id="player"
       position="0 3.8 0"
       ammo-body="type: dynamic; angularFactor: 0 0 0; activationState: disableDeactivation;"

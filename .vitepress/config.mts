@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress';
-import * as path from 'node:path';
 import { handlePlaygroundPageClass } from '../src/vue/playground/utils/HandlePlaygroundPageClass';
 
 function crossOriginIsolationMiddleware(_, response, next) {
@@ -27,34 +26,6 @@ export default defineConfig({
     // the Playground. No-op when the server already sends the headers.
     ['script', { src: '/coi-serviceworker.min.js' }],
     ['script', { type: 'text/javascript' }, handlePlaygroundPageClass],
-    [
-      'script',
-      {
-        src: 'https://aframe.io/releases/1.7.0/aframe.min.js',
-        crossorigin: 'anonymous',
-      },
-    ],
-    [
-      'script',
-      {
-        src: 'https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.4/dist/aframe-extras.min.js',
-        crossorigin: 'anonymous',
-      },
-    ],
-    [
-      'script',
-      {
-        src: 'https://cdn.jsdelivr.net/gh/MozillaReality/ammo.js@8bbc0ea/builds/ammo.wasm.js',
-        crossorigin: 'anonymous',
-      },
-    ],
-    [
-      'script',
-      {
-        src: 'https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.3/dist/aframe-physics-system.min.js',
-        crossorigin: 'anonymous',
-      },
-    ],
   ],
   themeConfig: {
     logo: {
@@ -198,6 +169,7 @@ export default defineConfig({
           { text: 'fly', link: '/game-components/fly' },
           { text: 'game-view', link: '/game-components/game-view' },
           { text: 'npc-walk', link: '/game-components/npc-walk' },
+          { text: 'Credits', link: '/game-components/credits' },
         ],
       },
       {
@@ -251,18 +223,23 @@ export default defineConfig({
       },
     },
   },
+  vue: {
+    template: {
+      compilerOptions: {
+        // Elements of A-Frame and of our library
+        isCustomElement: (tag) => tag.startsWith('a-') || tag.startsWith('sds-'),
+      },
+    },
+  },
   vite: {
     plugins: [crossOriginIsolation],
-    // Route every `import ... from "aframe"` (including those inside
-    // spatial-design-system) to a shim that re-exports the global AFRAME
-    // loaded synchronously via the CDN <script> tag in head. Prevents a
-    // second copy of aframe from being bundled, which would re-register
-    // <a-node> and throw NotSupportedError.
+    // A second copy of aframe would register <a-node> again and break the scenes
     resolve: {
-      alias: {
-        aframe: path.resolve(__dirname, 'aframe-shim.js'),
-      },
       dedupe: ['aframe'],
+    },
+    // The scenes run only in the browser, see theme/index.js
+    ssr: {
+      external: ['aframe'],
     },
     server: {
       cors: true,

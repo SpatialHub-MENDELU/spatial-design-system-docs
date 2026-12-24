@@ -27,13 +27,19 @@ Pushing to `main` deploys the site to GitHub Pages (`.github/workflows/deploy.ym
 ## Layout
 
 - `.vitepress/config.mts` – site config: sidebar/nav, `<head>` scripts and the Vite config.
-  A-Frame, aframe-extras and the physics system are loaded from CDNs via `<script>` tags in `head`;
-  `import "aframe"` is aliased to `.vitepress/aframe-shim.js`, which returns the global `AFRAME`
-  (never bundle a second copy of A-Frame).
+  A-Frame is loaded from npm by `.vitepress/theme/index.js`, only in the browser. The physics for games
+  is loaded by `spatial-design-system/components/game/setup.js` on pages which need it. Never add a second
+  copy of A-Frame, e.g. from a CDN.
 - `src/getting-started/`, `src/guidelines/` – prose pages.
 - `src/ar-vr-components/` – one page per SDS component (e.g. `grid.md`, `flexbox.md`).
 - `src/ar-vr-primitives/` – one page per SDS primitive (e.g. `menu.md`, `button.md`).
-- `src/game-components/` – game components and demo games.
+- `src/game-components/` – game components and demo games. `examples/*.html` are scenes used by
+  `src/vue/GameExample.vue` both as the running example and as the displayed code. Its images are in
+  `src/public/game_images/examples/`.
+- `src/public/templates/` – project templates, used by the playground and by `npx degit` in the docs.
+  A new file must be added also to `template-files.json`.
+- `src/vue/playground/services/` – `webContainersService` runs projects, `projectService` saves them to
+  IndexedDB of the browser after each change.
 - `src/vue/ComponentExample.vue` – the tabbed "Output / Code" block used on almost every page.
 - `src/public/` – static assets served from `/`.
 
@@ -56,5 +62,5 @@ Keep prop names, defaults and behaviour consistent with the library source; chec
 
 ## Verifying changes
 
-Run `npm run build` to catch broken markdown/Vue, and check the page in `npm run dev`. Live examples
-need network access to the A-Frame CDN.
+Run `npm run build` to catch broken markdown/Vue, and check the page in `npm run dev`. The playground
+needs access to stackblitz.com (WebContainers).

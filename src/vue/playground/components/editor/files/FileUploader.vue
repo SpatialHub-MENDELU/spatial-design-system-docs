@@ -48,7 +48,7 @@ const handleClear = () => {
     name="fileUploader[]"
     :multiple="props.multiple"
     :accept="props.accept"
-    :maxFileSize="1000000"
+    :maxFileSize="50000000"
     ref="fileUploadRef"
     @select="(event) => fileUploaderService.onSelectedFiles(event, primevue)"
   >
@@ -118,7 +118,7 @@ const handleClear = () => {
             class="mt-4 md:text-[16px] text-[15px] border-t pt-0 flex items-center justify-between"
           >
             <p class="whitespace-nowrap">
-              Total size: {{ fileUploaderService.state.totalSize }}B / 1Mb
+              Total size: {{ formatSize(fileUploaderService.state.files.reduce((sum, file) => sum + (file.size ?? 0), 0), primevue) }}
             </p>
             <div
               v-if="fileUploaderService.state.files.length > 0"

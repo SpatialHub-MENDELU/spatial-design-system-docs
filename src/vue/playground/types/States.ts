@@ -1,4 +1,3 @@
-import { RouteLocationNormalized } from "vue-router";
 import { ICourseDetail } from "./courses/CourseDetail";
 import { ILessonVariants, ILesson } from "./courses/Lessons";
 import { Layout } from "./layout";
@@ -37,13 +36,6 @@ export interface IStateCourseDetail {
 export interface IStateCoursesList {
   dialogIsVisible: boolean,
   shareUrl: string,
-}
-
-export interface IStateEditor {
-  showConfirmDialog: boolean,
-  nextRoute: RouteLocationNormalized | null,
-  createNewProjectDialogIsVisible: boolean,
-  createNewProjectConfirmDialogIsVisible: boolean
 }
 
 export interface IStateSettings {
@@ -88,8 +80,6 @@ export interface IStateFileTree {
   isHidden: boolean;
   showAddRenameDialog: boolean;
   showMoveItemDialog: boolean;
-  showCreateProjectDialog: boolean;
-  showCreateProjectDialogConfirm: boolean;
   showDeleteConfirmDialog: boolean;
   itemToMove: TreeNode | null;
   dialogType: FileType;
@@ -98,7 +88,6 @@ export interface IStateFileTree {
   currentItem: FolderItem | null;
   parentItemNode: TreeNode | null;
   itemToRename: FolderItem | null;
-  projectType: ProjectType | null
 }
 
 export interface IStateShareCourseDialog {
@@ -116,6 +105,7 @@ export interface IStateFolderFileUploader {
 
 export interface IStateCreateProjectDialog {
   error: string | null;
+  name: string;
   projectType: ProjectType | null;
 }
 

@@ -1,25 +1,47 @@
 import { WebContainer } from '@webcontainer/api';
 import { TreeNode } from 'primevue/treenode';
-import { FileType } from '../types/fileType';
 import { FolderItem } from '../types/fileItem';
 import { getFileIcon } from '../utils/FileExtensionsAndIcons';
 import { ProjectType } from '../types/projectType';
 import { getMessageHandlerCode } from '../utils/MessageHandlerCode';
 import { reactive } from 'vue';
-import JSZip from 'jszip';
 import { fetchWithTimeout } from '../utils/Fetch';
+import { getMissingSupport } from '../utils/BrowserSupport';
+import { isIgnored } from '../utils/ProjectImport';
+import { IProjectFile } from '../types/project';
+
+const BOOT_TIMEOUT = 60000; // ms, it can be slow outside of Chromium
+
+const templatePaths: Record<ProjectType, string> = {
+  [ProjectType.VANILLA]: '/templates/vanilla',
+  [ProjectType.VUE]: '/templates/vue',
+  [ProjectType.GAMES]: '/templates/games',
+};
+
+// The file which is replaced by the code of a task in lessons
+const taskPaths: Record<ProjectType, string> = {
+  [ProjectType.VANILLA]: 'index.html',
+  [ProjectType.VUE]: 'src/App.vue',
+  [ProjectType.GAMES]: 'src/main.js',
+};
 
 export class WebContainerService {
   private static instance: WebContainerService;
   private webContainerInstance: WebContainer | null = null;
-  private isBooting: boolean = false;
+  private booting: Promise<WebContainer> | null = null;
+  private hasProject = false;
   private openedFiles: FolderItem[] = [];
 
   public state = reactive<{
     isLoading: boolean;
+    previewUrl: string;
   }>({
     isLoading: false,
+    previewUrl: '',
   });
+
+  // Called after each change of files made in the editor
+  public onChange: (() => void) | null = null;
 
   public static getInstance(): WebContainerService {
     if (!this.instance) {
@@ -28,90 +50,41 @@ export class WebContainerService {
     return this.instance;
   }
 
-  private async init() {
-    if (this.webContainerInstance) {
-      return this.webContainerInstance;
-    }
+  private async init(): Promise<WebContainer> {
+    const missingSupport = getMissingSupport();
+    if (missingSupport) throw new Error(missingSupport);
 
-    if (this.isBooting) {
-      return new Promise((resolve, reject) => {
-        const checkInstance = setInterval(() => {
-          if (this.webContainerInstance) {
-            clearInterval(checkInstance);
-            resolve(this.webContainerInstance);
-          }
-        }, 100);
-      });
-    }
-
-    this.isBooting = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(
+        () => reject(new Error(`It did not start in ${BOOT_TIMEOUT / 1000} seconds.`)),
+        BOOT_TIMEOUT
+      );
+    });
 
     try {
-
-      const timeoutPromise = new Promise((_, reject) => {
-        setTimeout(() => {
-          reject(new Error('WebContainer booting timed out after 10 seconds.'));
-        }, 5000);
+      const instance = await Promise.race([WebContainer.boot(), timeout]);
+      instance.on('server-ready', (_port, url) => {
+        this.state.previewUrl = url;
       });
-
-      this.webContainerInstance = await Promise.race([
-        WebContainer.boot(),
-        timeoutPromise,
-      ]) as WebContainer;
-
+      this.webContainerInstance = instance;
+      return instance;
     } catch (error) {
-      this.isBooting = false;
-      throw new Error('WebContainer booting failed: ' + error.message);
+      throw new Error(`WebContainer booting failed: ${error.message}`);
+    } finally {
+      clearTimeout(timer);
     }
-
-    try {
-      this.webContainerInstance.on('server-ready', (port, url) => {
-        const iframeEl = document.querySelector(
-          'iframe'
-        ) as unknown as HTMLIFrameElement;
-        if (iframeEl) {
-          iframeEl.src = url;
-        }
-
-        // iframeEl.onload = function () {
-        //   const iframeDocument =
-        //     iframeEl.contentDocument || iframeEl.contentWindow?.document;
-        //   const head = iframeDocument?.head;
-
-        //   // Nastavení hlaviček uvnitř iframe (pomocí metadat)
-        //   const metaCOOP = document.createElement('meta');
-        //   metaCOOP.setAttribute('http-equiv', 'Cross-Origin-Opener-Policy');
-        //   metaCOOP.setAttribute('content', 'same-origin');
-        //   head?.appendChild(metaCOOP);
-
-        //   const metaCOEP = document.createElement('meta');
-        //   metaCOEP.setAttribute('http-equiv', 'Cross-Origin-Embedder-Policy');
-        //   metaCOEP.setAttribute('content', 'require-corp'); // Nebo 'credentialless'
-        //   head?.appendChild(metaCOEP);
-        // }
-
-      });
-    } catch (error) {
-      console.error('Error setting up server ready event:', error);
-      throw error;
-    }
-
-    this.isBooting = false;
-    return this.webContainerInstance;
   }
 
+  // Only one container can be booted at a time, so everybody waits for the same one
   public async ensureInitialized() {
-    if (!this.webContainerInstance) {
-      try {
-        await this.init();
-        if (!this.webContainerInstance) {
-          console.error('Failed to initialize WebContainer after init call.');
-          throw new Error('Failed to initialize WebContainer.');
-        }
-      } catch (e) {
-        throw new Error(e);
-      }
+    if (this.webContainerInstance) return;
+    if (!this.booting) {
+      this.booting = this.init().finally(() => {
+        this.booting = null;
+      });
     }
+    await this.booting;
   }
 
   public async readFile(filePath: string) {
@@ -123,22 +96,40 @@ export class WebContainerService {
     }
   }
 
-  public async writeFile(filePath: string, content: string, fetchNodes = true) {
+  public async writeFile(filePath: string, content: string | Uint8Array) {
     try {
       await this.ensureInitialized();
+      const folder = filePath.slice(0, filePath.lastIndexOf('/'));
+      if (folder) await this.webContainerInstance?.fs.mkdir(folder, { recursive: true });
       await this.webContainerInstance?.fs.writeFile(filePath, content);
-
-      if (fetchNodes) {
-        await this.fetchFolderStructureInTreeNode('/');
-      }
+      this.onChange?.();
     } catch (error) {
       console.log(error);
     }
   }
 
+  // All files of the project without the installed packages
+  public async readAllFiles(): Promise<IProjectFile[]> {
+    await this.ensureInitialized();
+    const { fs } = this.webContainerInstance!;
+    const files: IProjectFile[] = [];
+    const readFolder = async (folder: string) => {
+      const entries = await fs.readdir(folder || '/', { withFileTypes: true });
+      for (const entry of entries) {
+        const path = folder ? `${folder}/${entry.name}` : entry.name;
+        if (isIgnored(path)) continue;
+        if (entry.isDirectory()) await readFolder(path);
+        else files.push({ path, content: await fs.readFile(path) });
+      }
+    };
+    await readFolder('');
+    return files;
+  }
+
   public async createFolder(folderPath: string) {
     await this.ensureInitialized();
-    await this.webContainerInstance?.fs.mkdir(folderPath);
+    await this.webContainerInstance?.fs.mkdir(folderPath, { recursive: true });
+    this.onChange?.();
   }
 
   public async listFiles(directory: string) {
@@ -224,6 +215,7 @@ export class WebContainerService {
       const newPath = `${dirPath}/${newName}`;
 
       await this.webContainerInstance?.fs.rename(oldPath, newPath);
+      this.onChange?.();
 
       return {
         success: true,
@@ -244,6 +236,7 @@ export class WebContainerService {
     await this.ensureInitialized();
     try {
       await this.webContainerInstance?.fs.rename(oldPath, newPath);
+      this.onChange?.();
 
       return {
         success: true,
@@ -262,6 +255,7 @@ export class WebContainerService {
       await this.webContainerInstance.fs.rm(String(item.path), {
         recursive: true,
       });
+      this.onChange?.();
     }
 
     const folderStructurePromise = this.fetchFolderStructureInTreeNode('/');
@@ -286,65 +280,21 @@ export class WebContainerService {
     return folderStructure;
   }
 
-  private async installFileSystem(
-    fileStructure: any,
-    zip: JSZip,
-    parentPath: string = ''
-  ) {
-    try {
-      for (const item of fileStructure) {
-        const currentPath = `${parentPath}${item.name}`;
-        if (item.type === FileType.FOLDER && item.name !== 'node_modules') {
-          zip.folder(currentPath);
-          await this.installFileSystem(
-            item.children || [],
-            zip,
-            `${currentPath}/`
-          );
-        } else if (
-          item.type === FileType.FILE &&
-          item.name != 'package-lock.json'
-        ) {
-          const fileContent = await this.readFile(currentPath);
-          if (fileContent !== undefined) {
-            zip.file(currentPath, fileContent);
-          } else {
-            console.error(`Failed to read file: ${currentPath}`);
-          }
-        }
-      }
-      return { success: true };
-    } catch (error) {
-      console.error('Error installing file system:', error);
-      return { success: false, error };
-    }
-  }
-
-  private async downloadZip(fileStructure: any) {
+  public async downloadProject(name = 'project') {
     const JSZip = (await import('jszip')).default;
     const zip = new JSZip();
+    (await this.readAllFiles()).forEach(({ path, content }) => zip.file(path, content));
 
-    await this.installFileSystem(fileStructure, zip);
-
-    zip.generateAsync({ type: 'blob' }).then((content) => {
-      const a = document.createElement('a') as unknown as HTMLAnchorElement;
-      const url = URL.createObjectURL(content);
-      a.href = url;
-      a.download = 'file_structure.zip';
-
-      document.body.appendChild(a);
-      a.click();
-
-      setTimeout(() => {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 0);
-    });
-  }
-
-  public async installAllFiles() {
-    const structure = await this.fetchFolderStructure('/');
-    await this.downloadZip(structure);
+    const url = URL.createObjectURL(await zip.generateAsync({ type: 'blob' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${name.replace(/[\\/:*?"<>|]+/g, '-')}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 0);
   }
 
   public getAllOpenedFiles() {
@@ -360,119 +310,82 @@ export class WebContainerService {
   }
 
   async stopCurrentProject() {
+    this.onChange = null;
+    this.state.previewUrl = '';
+    this.hasProject = false;
     if (this.webContainerInstance) {
-      await this.webContainerInstance.teardown();
+      this.webContainerInstance.teardown();
       this.webContainerInstance = null;
     }
   }
 
-  async createProject(
-    projectType: ProjectType,
-    task?: string
-  ): Promise<boolean> {
-    await this.ensureInitialized();
-    if (!this.webContainerInstance) {
-      throw new Error('WebContainer instance is not initialized.');
-    }
-
-    await this.stopCurrentProject();
-
-    try {
-      const templatePaths: Record<ProjectType, string> = {
-        [ProjectType.VANILLA]: '/templates/vanilla',
-        [ProjectType.VUE]: '/templates/vue',
-        [ProjectType.GAMES]: '/templates/games',
-      };
-      const templatePath = templatePaths[projectType];
-
-      const copyTemplate = async (srcPath: string, destPath: string) => {
-        const response = await fetchWithTimeout(
-          `${srcPath}/template-files.json`
-        );
-        if (!response.ok) {
-          throw new Error(
-            `Failed to fetch template file list: ${response.statusText}`
-          );
-        }
-
-        const fileList = await response.json();
-
-        for (const file of fileList) {
-          const src = `${srcPath}/${file.path}`;
-          const dest = `${destPath}/${file.path}`;
-
-          if (file.isDirectory) {
-            await this.createFolder(dest);
-          } else {
-            const contentResponse = await fetchWithTimeout(src);
-            if (!contentResponse.ok) {
-              throw new Error(
-                `Failed to fetch ${src}: ${contentResponse.statusText}`
-              );
-            }
-            const content = await contentResponse.text();
-
-            const targetPaths = {
-              [ProjectType.VANILLA]: 'index.html',
-              [ProjectType.VUE]: 'src/App.vue',
-              [ProjectType.GAMES]: 'src/main.js',
-            };
-
-            await this.writeFile(
-              dest,
-              task && file.path === targetPaths[projectType] ? task : content,
-              task === null
-            );
-          }
-        }
-      };
-
-      await copyTemplate(templatePath, '/');
-
-      // Handle npm install with try-catch
-      try {
-        const installProcess = await this.webContainerInstance.spawn('npm', [
-          'install',
-        ]);
-
-        let installOutput = '';
-        installProcess.output.pipeTo(
-          new WritableStream({
-            write(chunk: string) {
-              installOutput += chunk;
-            },
-          })
-        );
-
-        const installExitCode = await installProcess.exit;
-        if (installExitCode !== 0) {
-          throw new Error(
-            `Dependency installation failed with exit code ${installExitCode}. Output: ${installOutput}`
-          );
-        }
-      } catch (installError) {
-        console.error('Error during npm install:', installError);
-        throw new Error(`npm install failed: ${installError.message}`);
+  public async loadTemplate(projectType: ProjectType, task?: string): Promise<IProjectFile[]> {
+    const templatePath = templatePaths[projectType];
+    const load = async (path: string) => {
+      const response = await fetchWithTimeout(`${templatePath}/${path}`);
+      if (!response.ok) {
+        throw new Error(`Failed to fetch ${templatePath}/${path}: ${response.statusText}`);
       }
+      return response;
+    };
 
-      const devProcess = await this.webContainerInstance.spawn('npm', [
-        'run',
-        'dev',
-      ]);
+    const fileList = await (await load('template-files.json')).json();
+    return Promise.all(
+      fileList
+        .filter((file) => !file.isDirectory)
+        .map(async ({ path }) => ({
+          path,
+          content:
+            task && path === taskPaths[projectType]
+              ? new TextEncoder().encode(task)
+              : new Uint8Array(await (await load(path)).arrayBuffer()),
+        }))
+    );
+  }
 
-      devProcess.output.pipeTo(
-        new WritableStream({
-          write(chunk: string) {
-            console.log(chunk);
-          },
-        })
-      );
+  // Creates a project of a lesson
+  async createProject(projectType: ProjectType, task?: string) {
+    await this.startProject(await this.loadTemplate(projectType, task));
+  }
 
-      return true;
-    } catch (error) {
-      console.error('Error creating project:', error);
-      throw new Error(`Project creation failed: ${error.message}`);
+  // Replaces the current project, installs its packages and starts its server
+  public async startProject(files: IProjectFile[]) {
+    // The container is booted again only to stop the previous project
+    if (this.hasProject) await this.stopCurrentProject();
+    await this.ensureInitialized();
+    this.hasProject = true;
+    // It stays the same if another project is opened meanwhile, so the projects are not mixed
+    const container = this.webContainerInstance!;
+
+    for (const { path, content } of files) {
+      const folder = path.slice(0, path.lastIndexOf('/') + 1);
+      if (folder) await container.fs.mkdir(folder, { recursive: true });
+      await container.fs.writeFile(path, content);
     }
+
+    const installProcess = await container.spawn('npm', ['install']);
+    let installOutput = '';
+    installProcess.output.pipeTo(
+      new WritableStream({
+        write(chunk: string) {
+          installOutput += chunk;
+        },
+      })
+    );
+    const installExitCode = await installProcess.exit;
+    if (installExitCode !== 0) {
+      console.error(installOutput);
+      throw new Error('The packages of the project were not installed. Check package.json and your connection.');
+    }
+
+    const devProcess = await container.spawn('npm', ['run', 'dev']);
+    devProcess.output.pipeTo(
+      new WritableStream({
+        write(chunk: string) {
+          console.log(chunk);
+        },
+      })
+    );
   }
 
   async checkTask(projectType: ProjectType, code: string) {
@@ -611,7 +524,7 @@ export class WebContainerService {
           `${messageHandlerCode}</body>`
         );
       }
-      await this.writeFile(filePath, updatedContent, false);
+      await this.writeFile(filePath, updatedContent);
     } catch (error) {
       console.error('Error:', error);
     }
@@ -630,7 +543,7 @@ export class WebContainerService {
       const updatedContent = fileContent.replace(messageHandlerCode, '');
       if (fileContent === updatedContent) return;
 
-      await this.writeFile(filePath, updatedContent, false);
+      await this.writeFile(filePath, updatedContent);
     } catch (error) {
       console.error('Error:', error);
     }

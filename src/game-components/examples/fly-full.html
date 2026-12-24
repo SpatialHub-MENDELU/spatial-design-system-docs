@@ -1,0 +1,61 @@
+<a-scene physics="driver: ammo">
+  <a-sky color="#AEE2FF"></a-sky>
+
+  <!-- Ground -->
+  <a-box
+    width="60" height="0.2" depth="60" color="#7BC67E"
+    ammo-body="type: static" ammo-shape="type: box"
+  ></a-box>
+  <a-box
+    position="-4 0.6 6" width="2" height="1" depth="2" color="#E07A5F"
+    ammo-body="type: static" ammo-shape="type: box"
+  ></a-box>
+  <a-box
+    position="4 0.9 10" width="3" height="1.6" depth="3" color="#3D405B"
+    ammo-body="type: static" ammo-shape="type: box"
+  ></a-box>
+
+  <!-- Character: movement and physics -->
+  <a-entity
+    id="player"
+    fly="
+      type: freeDirectionalFlight;
+      speed: 4;
+      ascendSpeed: 6;
+      descendSpeed: 3;
+      horizontalSpeed: 0;
+      rotationSpeed: 60;
+      sprint: true;
+      sprintSpeed: 10;
+      keySprint: shift;
+      keyUp: w;
+      keyDown: s;
+      keyLeft: a;
+      keyRight: d;
+      keyDescend: c;
+      allowGravity: true;
+      allowPitch: true;
+      autoLevelPitch: true;
+      maxPitchDeg: 20;
+      pitchSpeed: 60;
+      allowRoll: true;
+      autoLevelRoll: true;
+      maxRollDeg: 20;
+      rollSpeed: 60;
+      canMoveVertically: true;
+      canMoveHorizontally: true;
+      forwardOffsetAngle: 0;
+      idleClipName: *Flying*;
+      flyClipName: *Flying*;
+      sprintClipName: *Flying*;
+    "
+    position="0 5 0"
+    ammo-body="type: dynamic; angularFactor: 0 0 0; mass: 20; activationState: disableDeactivation"
+  >
+    <!-- Its model and shape -->
+    <a-entity gltf-model="/Dragon.glb" ammo-shape="type: hull" position="0 -1.7 0"></a-entity>
+  </a-entity>
+
+  <!-- Camera following the character -->
+  <a-entity camera game-view="target: #player; type: thirdPersonFollow"></a-entity>
+</a-scene>

@@ -114,6 +114,9 @@ const handleVictory = () => {
   }
 };
 
+// The scene can be created only after its components are loaded
+const renderScene = ref(false);
+
 onMounted(() => {
   document.addEventListener('fullscreenchange', handleFullscreenChange);
   window.addEventListener('gameover-event', handleGameOver);
@@ -122,9 +125,11 @@ onMounted(() => {
 
 onMounted(async () => {
   try {
+    await import('spatial-design-system/components/game/setup.js');
     await import('spatial-design-system/components/game/fly');
     await import('spatial-design-system/components/game/gameview');
     await import('spatial-design-system/components/game/npcWalk');
+    renderScene.value = true;
   } catch (e) {
     console.error(e);
   }
@@ -774,7 +779,7 @@ const quitGame = async () => {
 </script>
 
 <template>
-  <div class="game-wrapper" ref="gameWrapperRef">
+  <div class="game-wrapper" ref="gameWrapperRef" v-if="renderScene">
     <div v-if="gameState === 'menu'" class="screen screen--menu">
       <div class="menu-content">
         <h1 class="game-title">FOREST FLIGHT</h1>

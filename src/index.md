@@ -21,9 +21,8 @@ hero:
 
 ---
 
-::: warning ⚠️ BROWSER SUPPORT
+::: tip Browser support
 
-Sadly, Spatial Design System is currently supported in Chrome and Chromium-based browsers only. Related issues:
+Components work in all browsers with WebGL. AR and VR need a browser with [WebXR](https://caniuse.com/webxr), for example Meta Quest Browser, or Chrome on Android. Firefox and Safari support running projects in our [playground](/playground/editor) only experimentally, so use Chrome, Edge or another Chromium-based browser there.
 
-- https://github.com/SpatialHub-MENDELU/spatial-design-system-docs/issues/47
 :::

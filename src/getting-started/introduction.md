@@ -10,11 +10,10 @@ Our mission is to simplify the development process, so you can focus on creating
 
 Start by [installing](/getting-started/installation) our components to your project and follow the [guidelines](/guidelines/overview) to make your AR/VR application more user-friendly and engaging.
 
-Alternatively, you can start immediately in our [playground](/playground/editor) without installing anything on your system! Just be sure to download your project before closing the browser.
+Alternatively, you can start immediately in our [playground](/playground/editor) without installing anything on your system! Your projects are saved in your browser, and you can download them at any time.
 
-::: warning ⚠️ BROWSER SUPPORT
+::: tip Browser support
 
-Sadly, Spatial Design System is currently supported in Chrome and Chromium-based browsers only. Related issues:
+Components work in all browsers with WebGL. AR and VR need a browser with [WebXR](https://caniuse.com/webxr), for example Meta Quest Browser, or Chrome on Android. Firefox and Safari support running projects in our [playground](/playground/editor) only experimentally, so use Chrome, Edge or another Chromium-based browser there.
 
-- https://github.com/SpatialHub-MENDELU/spatial-design-system-docs/issues/47
-  :::
+:::

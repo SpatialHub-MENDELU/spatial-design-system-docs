@@ -15,14 +15,13 @@ import { Splitter, SplitterPanel } from 'primevue';
 const sessionService = inject<SessionService>('sessionService');
 const playgroundStore = useStore();
 const openedFilePath = computed(() => playgroundStore.getters.currentFilePath);
-const projectType = computed(() => playgroundStore.getters.projectType);
 const layout = computed(() => playgroundStore.getters.layout);
 const editorService = new EditorService();
 const isResizing = ref(false);
 
 const props = defineProps<{
   loading: ILoading;
-  updateShowError: () => void;
+  updateShowError: (message: string) => void;
 }>();
 
 const handleResize = () => {
@@ -45,9 +44,10 @@ onMounted(async () => {
   window.addEventListener('resize', handleResize);
 
   try {
-    await editorService.loadEditor(projectType.value, props.loading);
+    await editorService.loadEditor(props.loading);
   } catch (e) {
-    props.updateShowError();
+    console.error(e);
+    props.updateShowError(e.message);
   }
 
   const editorSettings = sessionService?.getFromSession('editorSettings');
@@ -58,14 +58,6 @@ onMounted(async () => {
 
 watch(props.loading, () => {
   editorService.state.editorIsShown = !props.loading.installing && !props.loading.running;
-});
-
-watch(projectType, async () => {
-  try {
-    await editorService.loadEditor(projectType.value, props.loading);
-  } catch (e) {
-    props.updateShowError();
-  }
 });
 
 const onResizeStart = () => {

@@ -9,6 +9,29 @@ Before that ensure you have already installed [Node.js](https://nodejs.org/en) a
 
 Alternatively, you can start immediately in our [playground](/playground/editor) without installing anything on your system.
 
+## Start from a template
+
+The fastest way is one of our templates. They are ready to run and use [Vite](https://vitejs.dev):
+
+| Template | Content |
+| --- | --- |
+| `vanilla` | JavaScript without a framework |
+| `vue` | [Vue.js](https://vuejs.org) |
+| `games` | Game with physics, see [game components](/game-components/setup) |
+
+Copy a template to a new folder, here `vanilla` to `my-app`, and run it:
+
+```bash
+npx degit SpatialHub-MENDELU/spatial-design-system-docs/src/public/templates/vanilla my-app
+cd my-app
+npm install
+npm run dev
+```
+
+The same templates are in our [playground](/playground/editor). You can download your project from there and continue on your computer.
+
+If you use a template, you can skip to the [Quick Start](/getting-started/quick-start).
+
 ## Prepare project
 
 Our library is prepared to be run in a modern JavaScript environment like Webpack or Vite.

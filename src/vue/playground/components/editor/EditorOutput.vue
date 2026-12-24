@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { defineProps, computed, watch, defineEmits, ref, onMounted, nextTick } from 'vue';
+import { defineProps, computed, inject, defineEmits, ref } from 'vue';
+import { WebContainerService } from '../../services/webContainersService';
 import { Layout } from '../../types/layout';
 import { useStore } from 'vuex';
 import { IPropsEditorOutput } from '../../types/props';
@@ -10,8 +11,9 @@ const layout = computed(() => playgroundStore.getters.layout);
 const props = defineProps<IPropsEditorOutput>();
 // const outputState = initEditorOutputState;
 const iframeRef = ref<HTMLIFrameElement | null>(null);
-const loadCounter = ref<number>(0);
 const iframeLoading = ref<boolean>(true);
+const webContainersService = inject<WebContainerService>('webContainersService');
+const previewUrl = computed(() => webContainersService?.state.previewUrl ?? '');
 
 const emit = defineEmits(['update:outputIsShown']);
 
@@ -23,13 +25,9 @@ const emit = defineEmits(['update:outputIsShown']);
 //   { immediate: true }
 // );
 
-const onIframeLoad = async () => {
-  loadCounter.value++;
-
-  if (loadCounter.value === 3) {
-    loadCounter.value = 0;
-    iframeLoading.value = false;
-  }
+// Browsers differ in how many times an iframe loads, e.g. also when it is still empty
+const onIframeLoad = () => {
+  iframeLoading.value = previewUrl.value === '';
 };
 
 const reloadPreview = () => {
@@ -98,6 +96,7 @@ const reloadPreview = () => {
         v-show="!props.isResizing"
         ref="iframeRef"
         id="webContainerIframe"
+        :src="previewUrl || undefined"
         name="webContainerIframe"
         @load="onIframeLoad"
         :class="{
