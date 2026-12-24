@@ -10,13 +10,14 @@ The `place-object` component enables placing virtual objects in AR environments 
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| *heightRange* | vec2 | `{ x: 0.3, y: 2.0 }` | Min/max height range for valid placement (meters) |
+| *heightRange* | vec2 | `{ x: 0, y: 2.0 }` | Min/max height range for valid placement (meters) |
 | *surfaceTypes* | array | `["horizontal"]` | Valid surface types: "horizontal", "wall", "ceiling" |
 | *distanceRange* | vec2 | `{ x: 0.5, y: 5.0 }` | Min/max distance from camera for valid placement |
 | *scale* | number | 1.0 | Scale applied to the placed object |
 | *adjustOrientation* | boolean | true | Whether to adjust object orientation based on surface type. The places object will keep a relative position to surface. |
 | *customRotation* | vec3 | `{ x: 0, y: 0, z: 0 }` | Custom rotation in degrees applied after basic orientation |
-| *faceCamera* | boolean | true | Orient the object toward the camera's position. |
+| *layFlat* | boolean | false | Places the object flat on the surface. |
+| *faceCamera* | boolean | false | Orient the object toward the camera's position. |
 
 ## Events
 
